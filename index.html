@@ -6,7 +6,7 @@
   <title>Scents of Nostalgia (Mùi Nhớ) — Chapter 1: Hanoi Memory Card</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+TC:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+TC:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
       --heritage-red: #9E1B1E;
@@ -228,20 +228,13 @@
       background: linear-gradient(90deg, transparent, rgba(59, 20, 14, 0.25), transparent);
     }
 
+    /* Khung gợi ý ký ức Hà Nội (miễn phí, không giới hạn) */
     .suggestion-box {
       padding: 18px 16px;
       border-radius: 18px;
       background: rgba(243, 226, 190, 0.56);
       border: 1.5px solid rgba(59, 20, 14, 0.16);
       margin-bottom: 14px;
-      transition: all 0.3s ease;
-    }
-
-    .suggestion-box.is-secret {
-      background: linear-gradient(155deg, var(--heritage-red) 0%, var(--heritage-red-dark) 100%);
-      border-color: var(--sunshine-yellow);
-      color: var(--cream);
-      box-shadow: 0 12px 28px rgba(158, 27, 30, 0.28);
     }
 
     .suggestion-badge {
@@ -257,11 +250,6 @@
       text-transform: uppercase;
     }
 
-    .suggestion-box.is-secret .suggestion-badge {
-      background: var(--sunshine-yellow);
-      color: var(--coffee-brown);
-    }
-
     .track-name {
       font-family: "Playfair Display", Georgia, serif;
       font-size: 18px;
@@ -271,11 +259,6 @@
       line-height: 1.35;
     }
 
-    .suggestion-box.is-secret .track-name {
-      color: #FFD97D;
-    }
-
-    /* Tên dịch tiếng Anh / tiếng Trung dưới tên tiếng Việt */
     .track-sub-title {
       font-family: "Be Vietnam Pro", "Noto Serif TC", sans-serif;
       font-size: 12.5px;
@@ -286,21 +269,169 @@
       line-height: 1.45;
     }
 
-    .suggestion-box.is-secret .track-sub-title {
-      color: #FFE8A3;
-    }
-
     .track-meta {
       font-size: 11.5px;
       color: var(--coffee-muted);
       margin: 0 0 14px;
     }
 
-    .suggestion-box.is-secret .track-meta {
-      color: rgba(251, 240, 217, 0.85);
+    /* Khung Thử thách Giải đố Văn hóa & Giới hạn thời gian (Secret Vault) */
+    .secret-vault {
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #FFF5DF 0%, #F5E1B8 100%);
+      border: 1.5px solid rgba(158, 27, 30, 0.35);
+      margin-bottom: 14px;
+      text-align: center;
+      transition: all 0.3s ease;
     }
 
-    .secret-details {
+    .secret-vault.unlocked {
+      background: linear-gradient(155deg, var(--heritage-red) 0%, var(--heritage-red-dark) 100%);
+      border-color: var(--sunshine-yellow);
+      color: var(--cream);
+      box-shadow: 0 12px 28px rgba(158, 27, 30, 0.28);
+    }
+
+    .vault-badge {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--heritage-red);
+      color: var(--cream);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+    }
+
+    .secret-vault.unlocked .vault-badge {
+      background: var(--sunshine-yellow);
+      color: var(--coffee-brown);
+    }
+
+    .vault-title {
+      font-family: "Playfair Display", "Noto Serif TC", Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--coffee-brown);
+      margin: 0 0 6px;
+      line-height: 1.35;
+    }
+
+    .secret-vault.unlocked .vault-title {
+      color: #FFD97D;
+    }
+
+    .vault-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--coffee-muted);
+      margin: 0 0 12px;
+    }
+
+    .attempts-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(59, 20, 14, 0.08);
+      color: var(--coffee-brown);
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .quiz-progress {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--heritage-red);
+      margin-bottom: 6px;
+    }
+
+    .quiz-question {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--coffee-brown);
+      line-height: 1.5;
+      margin: 0 0 12px;
+      text-align: left;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(59, 20, 14, 0.18);
+      background: var(--cream-card);
+      color: var(--coffee-brown);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .quiz-option-btn:hover {
+      border-color: var(--heritage-red);
+      background: #FFFDF7;
+      transform: translateY(-1px);
+    }
+
+    .quiz-feedback {
+      margin: 8px 0 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(158, 27, 30, 0.1);
+      border: 1px solid rgba(158, 27, 30, 0.25);
+      color: var(--heritage-red-dark);
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .cooldown-box {
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: rgba(59, 20, 14, 0.07);
+      border: 1px dashed rgba(59, 20, 14, 0.3);
+    }
+
+    .countdown-timer {
+      font-family: "Be Vietnam Pro", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--heritage-red);
+      margin: 6px 0 8px;
+    }
+
+    .cooldown-note {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--coffee-muted);
+      margin: 0;
+    }
+
+    .secret-unlocked-sub {
+      font-family: "Be Vietnam Pro", "Noto Serif TC", sans-serif;
+      font-size: 12.5px;
+      font-style: italic;
+      color: #FFE8A3;
+      margin: 0 0 10px;
+    }
+
+    .cultural-note-box {
       text-align: left;
       margin: 0 0 14px;
       padding: 12px;
@@ -308,30 +439,20 @@
       background: rgba(59, 20, 14, 0.42);
       border: 1px solid rgba(239, 159, 12, 0.55);
       font-size: 12px;
-      line-height: 1.55;
+      line-height: 1.6;
       color: var(--cream);
     }
 
-    .secret-details p {
-      margin: 0 0 6px;
-    }
-
-    .secret-details .sub-label {
-      margin-top: 10px;
-      margin-bottom: 4px;
+    .cultural-note-label {
       font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.7px;
       text-transform: uppercase;
       color: var(--sunshine-yellow);
+      margin-bottom: 5px;
     }
 
-    .secret-details .sub-lyrics {
-      white-space: pre-line;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.25);
-      color: #FFFFFF;
+    .cultural-note-box p {
       margin: 0;
     }
 
@@ -366,10 +487,10 @@
       background: var(--heritage-red-dark);
     }
 
-    .suggestion-box.is-secret .cta-open {
+    .cta-gold {
       background: var(--sunshine-yellow);
       color: var(--coffee-brown);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
     }
 
     .cta-shuffle {
@@ -386,12 +507,16 @@
       color: var(--cream);
     }
 
-    .suggestion-box.is-secret .cta-shuffle {
-      border-color: rgba(251, 240, 217, 0.7);
+    .cta-secret-next {
+      margin-top: 10px;
+      background: transparent;
+      border: 1.5px solid rgba(251, 240, 217, 0.72);
       color: var(--cream);
+      padding: 10px 16px;
+      font-size: 13px;
     }
 
-    .suggestion-box.is-secret .cta-shuffle:hover {
+    .cta-secret-next:hover {
       background: var(--cream);
       color: var(--heritage-red-dark);
     }
@@ -520,22 +645,15 @@
       color: var(--forest-green);
     }
 
-    .secret-mystery-hint {
-      margin: 10px 0 2px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(158, 27, 30, 0.08);
-      border: 1px dashed rgba(158, 27, 30, 0.35);
-      font-size: 11.5px;
-      line-height: 1.5;
-      color: var(--heritage-red);
-    }
-
-    .legal-note {
+    .legal-disclaimer {
       margin: 0 0 16px;
-      font-size: 11px;
-      line-height: 1.5;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(59, 20, 14, 0.05);
+      font-size: 10.5px;
+      line-height: 1.55;
       color: var(--coffee-muted);
+      text-align: left;
     }
 
     .slogan-footer {
@@ -576,7 +694,7 @@
 
     <div class="chapter-pill" id="chapterPill">Chapter 01 • Hà Nội</div>
 
-    <!-- Khung hình ảnh Hà Nội (nếu tải file hanoi.jpg lên GitHub, ảnh thật sẽ tự thay thế) -->
+    <!-- Khung hình ảnh Hà Nội (tự thay bằng hanoi.jpg nếu bạn tải ảnh lên GitHub) -->
     <div class="visual-frame" id="visualFrame">
       <svg id="fallbackArt" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hanoi Old Quarter Morning Mist">
         <defs>
@@ -613,28 +731,31 @@
 
     <div class="divider"></div>
 
-    <!-- Hộp gợi ý 1 ký ức âm thanh (3% tỉ lệ mở khóa 4 bài Secret bí mật) -->
-    <section class="suggestion-box" id="suggestionBox">
+    <!-- Hộp gợi ý 1 ký ức Hà Nội (miễn phí, không giới hạn) -->
+    <section class="suggestion-box">
       <div class="suggestion-badge" id="suggestionBadge"></div>
       <h3 class="track-name" id="trackName"></h3>
       <p class="track-sub-title" id="trackSubTitle"></p>
       <p class="track-meta" id="trackMeta"></p>
-      <div id="secretContainer"></div>
 
       <a id="openTrackBtn" class="cta-btn cta-open" href="#" target="_blank" rel="noopener noreferrer"></a>
       <button id="shuffleBtn" class="cta-btn cta-shuffle" type="button"></button>
     </section>
 
+    <!-- Thử thách Giải đố Văn hóa + Giới hạn thời gian (Mở khóa Secret Heritage hợp lệ) -->
+    <section class="secret-vault" id="secretVault"></section>
+
     <!-- Nút mở trọn Playlist Scents of Nostalgia — Chapter 01: Hanoi trên YouTube -->
     <a id="playlistBtn" class="cta-btn cta-playlist" href="#" target="_blank" rel="noopener noreferrer"></a>
 
-    <!-- Danh sách mở rộng CHỈ hiện 12 ký ức Hà Nội (ẩn hoàn toàn 4 bài Secret) -->
+    <!-- Danh sách mở rộng 12 ký ức Hà Nội -->
     <details class="tracklist-drawer">
       <summary id="drawerSummary"></summary>
       <div id="tracklistContent"></div>
     </details>
 
-    <p class="legal-note" id="legalNote"></p>
+    <!-- Tuyên bố miễn trừ bản quyền & pháp lý rõ ràng -->
+    <div class="legal-disclaimer" id="legalNote"></div>
 
     <footer class="slogan-footer">
       “Một giọt phin, một miền ký ức”
@@ -643,12 +764,15 @@
   </main>
 
   <script>
-    // Link Playlist YouTube chính chủ: Scents of Nostalgia — Chapter 01: Hanoi
+    // Playlist YouTube chính chủ: Scents of Nostalgia — Chapter 01: Hanoi
     const CUSTOM_YOUTUBE_PLAYLIST = "https://youtube.com/playlist?list=PLHgnOWsYQXDw&si=5alcAVAFTh_l6aqv";
 
-    const SECRET_RATE = 0.03; // 3% tỉ lệ mở khóa 1 trong 4 bài Secret bí mật
+    // Cấu hình Thử thách Giải đố & Giới hạn thời gian (Miễn phí, reset mỗi 00:00 hàng ngày)
+    const MAX_DAILY_ATTEMPTS = 2;
+    const QUESTIONS_PER_ROUND = 2;
+    const QUIZ_STORAGE_KEY = "scents_hanoi_quiz_state_v1";
 
-    // Danh sách 12 ký ức Hà Nội (hiển thị công khai kèm tên tiếng Anh & tiếng Trung phồn thể)
+    // Danh sách 12 ký ức Hà Nội (mở trực tiếp trên ứng dụng cá nhân của khách)
     const HANOI_TRACKS = [
       {
         title: "Thư pháp x Hello Việt Nam x Tôi yêu",
@@ -746,7 +870,7 @@
       }
     ];
 
-    // Danh sách 4 ca khúc Secret (ẩn khỏi danh sách công khai, chỉ mở khóa ngẫu nhiên 3%)
+    // 4 thẻ Secret Heritage kèm Ghi chú Văn hóa - Lịch sử tự biên soạn (không sao chép lời bài hát có bản quyền)
     const SECRET_TRACKS = [
       {
         title: "Đất nước trọn niềm vui",
@@ -754,8 +878,11 @@
         zhTitle: "舉國歡騰",
         platform: "YouTube",
         url: "https://youtu.be/Qoljzk2Hio0?si=90RwnB-He5TUTERm&t=25",
-        isSecret: true,
-        subEn: "We march beneath ten thousand golden stars and a forest of flags,\nFilled with boundless joy as footsteps gather as one.\nAfter years of steadfast faith and longing,\nThe day of reunion and complete joy has finally arrived."
+        note: {
+          vi: "Một bản hợp xướng rộn ràng ghi dấu khoảnh khắc đoàn tụ lịch sử năm 1975 — mang âm hưởng hân hoan, tự hào và niềm tin vào hòa bình của người Việt.",
+          en: "Composed in 1975, this celebratory classic captures the emotional moment of national reunion—reflecting resilience, joy, and the long-awaited arrival of peace.",
+          zh: "創作於 1975 年的經典樂章，記錄了越南歷史性的團圓時刻，傳遞出歷經歲月後的喜悅、自豪與對和平的期盼。"
+        }
       },
       {
         title: "Tiến về Hà Nội",
@@ -763,8 +890,11 @@
         zhTitle: "進軍河內",
         platform: "YouTube",
         url: "https://youtu.be/JqCcml9QvIQ?si=7Ua407WgrDwMULGW&t=46",
-        isSecret: true,
-        subEn: "Wave after wave, the troops march onward like ocean tides,\nReturning in joy to the city of five ancient gates.\nFlags flutter proudly above the streets of Hanoi,\nWelcoming our beloved homeland into a bright new dawn."
+        note: {
+          vi: "Ra đời năm 1949 bởi nhạc sĩ Văn Cao, tác phẩm khắc họa khung cảnh năm cửa ô Hà Nội rợp cờ hoa đón ngày trở về, gắn liền với ký ức mùa thu Thủ đô.",
+          en: "Written by Van Cao in 1949, this iconic piece paints a vivid portrait of Hanoi’s five historic gates welcoming a new dawn—deeply woven into the capital’s autumn memory.",
+          zh: "由音樂家文高於 1949 年創作，描繪河內五大古城門迎來嶄新黎明的歷史畫面，是河內秋日記憶中極具代表性的旋律。"
+        }
       },
       {
         title: "Thịnh vượng Việt Nam sáng ngời",
@@ -772,8 +902,11 @@
         zhTitle: "繁榮閃耀的越南",
         platform: "YouTube",
         url: "https://youtu.be/Buon-4vkZAI?si=5aC1iBpilIb35Zom",
-        isSecret: true,
-        subEn: "Vietnam shines brightly through timeless songs,\nOf green bamboo, deep forests, vast seas, and towering peaks.\nFrom ancient heroes to the Declaration of Independence,\nMay Vietnam shine in eternal prosperity and peace."
+        note: {
+          vi: "Giai điệu hiện đại kết nối hình ảnh tre xanh, núi sông và tinh thần tiếp nối di sản ngàn năm, gửi gắm ước vọng về một Việt Nam hòa bình và vươn mình.",
+          en: "A contemporary tribute weaving imagery of green bamboo, mountains, and sea—bridging ancient heritage with a hopeful vision for a peaceful, thriving Vietnam.",
+          zh: "以現代曲風串聯翠竹與山河意象，連結千年文化底蘊，寄託對繁榮與和平未來的美好祝願。"
+        }
       },
       {
         title: "Bác Hồ người cho em tất cả",
@@ -781,8 +914,93 @@
         zhTitle: "胡伯伯：給予我們一切的人",
         platform: "YouTube",
         url: "https://youtu.be/F8a3NvCFlwk?si=h_YPBYEPerV9qla4&t=155",
-        isSecret: true,
-        subEn: "The morning sun brings the gentle light of dawn,\nThe moonlight graces every peaceful night.\nYet there is one thing we hold closest to our hearts:\nThe one who gave us everything is Uncle Ho."
+        note: {
+          vi: "Ca khúc thiếu nhi quen thuộc với nhiều thế hệ người Việt, mang giai điệu trong trẻo, ấm áp gợi nhắc ký ức tuổi thơ và lòng biết ơn sâu sắc.",
+          en: "A gentle, cherished melody remembered across generations of Vietnamese childhoods, expressing warmth, gratitude, and quiet nostalgia.",
+          zh: "陪伴數代越南人成長的溫柔旋律，曲調純淨溫暖，承載著童年記憶與深摯的感恩之情。"
+        }
+      }
+    ];
+
+    // Bộ 6 câu đố văn hóa Hà Nội & Cà phê Phin (3 ngôn ngữ)
+    const QUIZ_BANK = [
+      {
+        q: {
+          vi: "Hà Nội xưa nổi tiếng gắn liền với bao nhiêu cửa ô lịch sử?",
+          en: "Historic Hanoi is famously remembered for how many ancient city gates ('Cửa Ô')?",
+          zh: "歷史上的河內以幾座著名的古城門（Cửa Ô）聞名？"
+        },
+        options: {
+          vi: ["3 cửa ô", "5 cửa ô", "7 cửa ô", "9 cửa ô"],
+          en: ["3 gates", "5 gates", "7 gates", "9 gates"],
+          zh: ["3 座城門", "5 座城門", "7 座城門", "9 座城門"]
+        },
+        answer: 1
+      },
+      {
+        q: {
+          vi: "Khu phố cổ Hà Nội truyền thống thường được gọi là gì?",
+          en: "Hanoi’s historic Old Quarter is traditionally celebrated as having how many guild streets?",
+          zh: "河內老城區傳統上被稱為多少條古街行會（Phố Phường）？"
+        },
+        options: {
+          vi: ["12 phố phường", "24 phố phường", "36 phố phường", "48 phố phường"],
+          en: ["12 guild streets", "24 guild streets", "36 guild streets", "48 guild streets"],
+          zh: ["12 條古街", "24 條古街", "36 條古街", "48 條古街"]
+        },
+        answer: 2
+      },
+      {
+        q: {
+          vi: "Loài hoa trắng có hương thơm nồng đặc trưng nở dọc phố Hà Nội mỗi độ thu về là gì?",
+          en: "Which fragrant white blossom is iconic to Hanoi’s streets every autumn?",
+          zh: "每年秋天在河內街頭綻放、香氣濃郁的標誌性白色花朵是什麼？"
+        },
+        options: {
+          vi: ["Hoa Sữa", "Hoa Phượng", "Hoa Mai vàng", "Hoa Anh Đào"],
+          en: ["Milk Flower (Hoa Sữa)", "Flamboyant Flower", "Yellow Apricot Blossom", "Cherry Blossom"],
+          zh: ["黑板樹花（Hoa Sữa）", "鳳凰花", "黃梅花", "櫻花"]
+        },
+        answer: 0
+      },
+      {
+        q: {
+          vi: "Giống hạt cà phê nào tạo nên vị đậm đà đặc trưng của cà phê phin truyền thống Việt Nam?",
+          en: "Which coffee bean variety gives traditional Vietnamese phin coffee its bold, rich flavor?",
+          zh: "哪種咖啡豆賦予傳統越南滴漏咖啡（Phin）濃郁醇厚的經典風味？"
+        },
+        options: {
+          vi: ["Robusta", "Trà xanh Matcha", "Cacao nguyên chất", "Hạt đại mạch"],
+          en: ["Robusta", "Matcha green tea", "Pure cacao", "Roasted barley"],
+          zh: ["羅布斯塔豆（Robusta）", "抹茶葉", "純可可豆", "烘焙大麥"]
+        },
+        answer: 0
+      },
+      {
+        q: {
+          vi: "Cây cầu gỗ sơn màu đỏ son nổi tiếng bắc qua Hồ Hoàn Kiếm dẫn vào đền Ngọc Sơn tên là gì?",
+          en: "What is the name of the iconic red wooden bridge leading to Ngoc Son Temple on Hoan Kiem Lake?",
+          zh: "橫跨還劍湖、通往玉山祠的著名紅色木橋叫什麼名字？"
+        },
+        options: {
+          vi: ["Cầu Rồng", "Cầu Thê Húc", "Cầu Tràng Tiền", "Cầu Ánh Sao"],
+          en: ["Dragon Bridge", "The Huc Bridge", "Trang Tien Bridge", "Starlight Bridge"],
+          zh: ["龍橋", "棲旭橋（Thê Húc）", "長錢橋", "星光橋"]
+        },
+        answer: 1
+      },
+      {
+        q: {
+          vi: "Điều gì tạo nên nhịp điệu 'từng giọt chậm rãi' đặc trưng của chiếc phin cà phê Việt Nam?",
+          en: "What creates the signature slow-dripping ritual of a traditional Vietnamese phin filter?",
+          zh: "傳統越南滴漏壺（Phin）標誌性的「緩慢滴落」儀式來自哪種萃取方式？"
+        },
+        options: {
+          vi: ["Ép áp suất hơi nước cao", "Nhỏ giọt tự nhiên nhờ trọng lực", "Đun sôi trực tiếp trong ấm", "Lắc lạnh cùng đá"],
+          en: ["High-pressure steam", "Slow gravity drip", "Boiling in a kettle", "Cold-shaken foam"],
+          zh: ["高壓蒸氣萃取", "自然重力緩慢滴濾", "壺中直接沸煮", "冰塊搖盪起泡"]
+        },
+        answer: 1
       }
     ];
 
@@ -802,15 +1020,32 @@
         ],
         scentNotes: ["☕ Robusta rang mộc", "🌫️ Sương sớm phố cổ", "🪵 Gỗ cũ & Hoài niệm"],
         normalBadge: "Gợi ý ký ức âm thanh • Miễn phí",
-        secretBadge: "★ Secret Heritage Unlocked ★",
         metaNormal: (p) => `Mở trực tiếp trên ứng dụng ${p} cá nhân của bạn`,
         openBtn: (p) => `▶ Nghe trên ${p}`,
         shuffleBtn: "↻ Gợi ý một ký ức âm thanh khác",
         playlistBtn: "♫ Mở trọn Playlist Chương 1 trên YouTube (10 bài)",
         drawerSummary: "Xem danh sách 12 ký ức Hà Nội",
         groupHanoi: "Chương 1: Ký ức Hà Nội (12 bài)",
-        secretHint: "★ Ngoài ra còn 4 bản Bí mật (Secret Heritage) được ẩn riêng — chỉ mở khóa ngẫu nhiên với tỉ lệ 3% khi bấm nút gợi ý phía trên.",
-        legalNote: "Tất cả liên kết mở trực tiếp sang ứng dụng YouTube / TikTok cá nhân của bạn — hoàn toàn miễn phí và không giới hạn lượt nghe."
+        // Secret Cultural Challenge
+        vaultLockedBadge: "🔒 Thử Thách Ký Ức Di Sản",
+        vaultLockedTitle: "Giải mã 2 câu đố để mở khóa Secret Heritage",
+        vaultLockedDesc: "Trả lời đúng 2 câu hỏi nhỏ về Hà Nội & văn hóa cà phê phin để mở khóa thẻ Di sản Đặc biệt (hoàn toàn miễn phí).",
+        attemptsLeft: (rem, max) => `Lượt thử miễn phí hôm nay: ${rem}/${max}`,
+        startQuizBtn: "✦ Bắt đầu giải đố mở khóa",
+        retryQuizBtn: "↻ Thử lại (lượt cuối hôm nay)",
+        quizStep: (cur, total) => `Câu hỏi ${cur} / ${total}`,
+        wrongFeedback: (rem) => rem > 0
+          ? `Chưa chính xác rồi! Bạn còn ${rem} lượt thử miễn phí hôm nay — thử câu đố mới nhé.`
+          : "Chưa chính xác! Bạn đã dùng hết 2 lượt thử miễn phí hôm nay.",
+        cooldownBadge: "⏳ Hẹn gặp lại ngày mai",
+        cooldownTitle: "Lượt giải đố hôm nay đã tạm khép lại",
+        cooldownLabel: "Lượt thử miễn phí mới sẽ tự động mở lại sau:",
+        cooldownNote: "Hoàn toàn miễn phí và không cần mua thêm sản phẩm. Trong lúc chờ, bạn vẫn có thể nghe trọn 12 ký ức Hà Nội và Playlist YouTube bên dưới nhé!",
+        unlockedBadge: "★ Secret Heritage Unlocked ★",
+        unlockedIntro: "Chúc mừng bạn đã giải mã thành công thử thách văn hóa!",
+        noteLabel: "Ghi chú Văn hóa & Lịch sử",
+        nextSecretBtn: "↻ Khám phá thẻ Di sản khác",
+        legalNote: "Tuyên bố minh bạch: Đây là thẻ trải nghiệm văn hóa miễn phí (không yêu cầu mua thêm hàng, không phải chương trình quay thưởng may rủi). Scents of Nostalgia không lưu trữ hay phát lại âm thanh của bên thứ ba; mọi liên kết đều mở trực tiếp trên ứng dụng YouTube / TikTok cá nhân của bạn và bản quyền thuộc về các tác giả/chủ sở hữu gốc."
       },
       en: {
         chapterPill: "Chapter 01 • Hanoi",
@@ -822,15 +1057,31 @@
         ],
         scentNotes: ["☕ Bold Phin Coffee", "🌫️ Old Quarter Mist", "🪵 Warm Wood & Heritage"],
         normalBadge: "Curated Audio Memory • Free",
-        secretBadge: "★ Secret Heritage Unlocked ★",
         metaNormal: (p) => `Opens directly in your personal ${p} app`,
         openBtn: (p) => `▶ Listen on ${p}`,
         shuffleBtn: "↻ Suggest Another Audio Memory",
         playlistBtn: "♫ Open Full Chapter 1 YouTube Playlist (10 tracks)",
         drawerSummary: "Browse all 12 Hanoi audio memories",
         groupHanoi: "Chapter 1: Memories of Hanoi (12 tracks)",
-        secretHint: "★ Plus 4 hidden Secret Heritage tracks — exclusively unlocked at random (3% chance) via the suggestion card above.",
-        legalNote: "All links open directly in your personal YouTube or TikTok app — completely free with unlimited listening."
+        vaultLockedBadge: "🔒 Secret Heritage Challenge",
+        vaultLockedTitle: "Answer 2 Cultural Riddles to Unlock",
+        vaultLockedDesc: "Solve 2 short trivia questions about Hanoi & Vietnamese phin coffee to unlock our Secret Heritage Card (100% free).",
+        attemptsLeft: (rem, max) => `Free attempts today: ${rem}/${max}`,
+        startQuizBtn: "✦ Start Cultural Challenge",
+        retryQuizBtn: "↻ Try Again (last free attempt today)",
+        quizStep: (cur, total) => `Question ${cur} of ${total}`,
+        wrongFeedback: (rem) => rem > 0
+          ? `Not quite! You have ${rem} free attempt left today—try a fresh set of riddles.`
+          : "Not quite! You’ve used your 2 free attempts for today.",
+        cooldownBadge: "⏳ Daily Cooldown Active",
+        cooldownTitle: "Today’s Challenge Is Resting",
+        cooldownLabel: "Your next 2 free attempts unlock automatically in:",
+        cooldownNote: "No purchase required. Meanwhile, feel free to explore all 12 Hanoi memories and the full YouTube playlist below!",
+        unlockedBadge: "★ Secret Heritage Unlocked ★",
+        unlockedIntro: "Well done! You’ve solved today’s Hanoi cultural challenge.",
+        noteLabel: "Cultural & Historical Note",
+        nextSecretBtn: "↻ View Another Heritage Card",
+        legalNote: "Disclaimer: This is a free interactive cultural experience (no purchase required, no monetary prizes or lottery). Scents of Nostalgia does not host, stream, or claim ownership of third-party media; all links open directly in your personal YouTube/TikTok app and all rights remain with their respective copyright holders."
       },
       zh: {
         chapterPill: "第一章 • 河內",
@@ -842,15 +1093,31 @@
         ],
         scentNotes: ["☕ 濃郁滴漏咖啡", "🌫️ 老城晨霧", "🪵 溫潤木質與鄉愁"],
         normalBadge: "免費聲音記憶推薦",
-        secretBadge: "★ 隱藏版歷史樂章 ★",
         metaNormal: (p) => `直接跳轉至您個人的 ${p} 應用程式播放`,
         openBtn: (p) => `▶ 前往 ${p} 收聽`,
         shuffleBtn: "↻ 換一首聲音記憶推薦",
         playlistBtn: "♫ 在 YouTube 開啟第一章完整歌單（10 首）",
         drawerSummary: "瀏覽全部 12 首河內聲音記憶",
         groupHanoi: "第一章：河內記憶（12 首）",
-        secretHint: "★ 另有 4 首隱藏版歷史樂章（Secret），僅在點擊上方隨機推薦時有 3% 機率解鎖。",
-        legalNote: "所有連結皆直接跳轉至您個人的 YouTube 或 TikTok 應用程式播放，完全免費且不限次數。"
+        vaultLockedBadge: "🔒 文化解謎挑戰",
+        vaultLockedTitle: "答對 2 題文化謎題解鎖隱藏版",
+        vaultLockedDesc: "回答 2 道關於河內與越南滴漏咖啡的趣味問題，即可免費解鎖隱藏版歷史記憶卡。",
+        attemptsLeft: (rem, max) => `今日免費挑戰次數：${rem}/${max}`,
+        startQuizBtn: "✦ 開始解謎挑戰",
+        retryQuizBtn: "↻ 再試一次（今日最後一次免費機會）",
+        quizStep: (cur, total) => `第 ${cur} / ${total} 題`,
+        wrongFeedback: (rem) => rem > 0
+          ? `差一點點！您今天還有 ${rem} 次免費挑戰機會，換一組新題目試試吧。`
+          : "答錯了！您今天的 2 次免費挑戰機會已使用完畢。",
+        cooldownBadge: "⏳ 明日再來挑戰",
+        cooldownTitle: "今日解謎次數已達上限",
+        cooldownLabel: "距離下次免費挑戰重置還有：",
+        cooldownNote: "完全免費，無需額外消費。等待期間，您仍可自由瀏覽下方 12 首河內記憶與完整歌單！",
+        unlockedBadge: "★ 隱藏版歷史樂章已解鎖 ★",
+        unlockedIntro: "恭喜您成功完成河內文化解謎挑戰！",
+        noteLabel: "文化與歷史導讀",
+        nextSecretBtn: "↻ 探索另一首歷史樂章",
+        legalNote: "免責聲明：本頁為免費互動文化導覽體驗（無需消費、無抽獎或獎金機制）。Scents of Nostalgia 不託管亦不擁有任何第三方影音內容；所有連結皆直接跳轉至您個人的 YouTube／TikTok 應用程式播放，版權歸原創作者與權利人所有。"
       }
     };
 
@@ -859,14 +1126,13 @@
     const storyTitle = document.getElementById("storyTitle");
     const storyBody = document.getElementById("storyBody");
     const scentNotes = document.getElementById("scentNotes");
-    const suggestionBox = document.getElementById("suggestionBox");
     const suggestionBadge = document.getElementById("suggestionBadge");
     const trackName = document.getElementById("trackName");
     const trackSubTitle = document.getElementById("trackSubTitle");
     const trackMeta = document.getElementById("trackMeta");
-    const secretContainer = document.getElementById("secretContainer");
     const openTrackBtn = document.getElementById("openTrackBtn");
     const shuffleBtn = document.getElementById("shuffleBtn");
+    const secretVault = document.getElementById("secretVault");
     const playlistBtn = document.getElementById("playlistBtn");
     const drawerSummary = document.getElementById("drawerSummary");
     const tracklistContent = document.getElementById("tracklistContent");
@@ -878,6 +1144,45 @@
     let currentLang = "vi";
     let currentTrack = null;
 
+    // Trạng thái phiên giải đố hiện tại
+    let quizActive = false;
+    let quizQuestionIndices = [];
+    let quizStep = 0;
+    let lastWrongAttempt = false;
+    let countdownInterval = null;
+
+    function getTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function loadDailyState() {
+      const today = getTodayKey();
+      try {
+        const raw = localStorage.getItem(QUIZ_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.date === today) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      const fresh = { date: today, attemptsUsed: 0, unlockedIndex: null };
+      saveDailyState(fresh);
+      return fresh;
+    }
+
+    function saveDailyState(state) {
+      try {
+        localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let dailyState = loadDailyState();
+
     function secureRandom() {
       if (window.crypto && window.crypto.getRandomValues) {
         const arr = new Uint32Array(1);
@@ -887,19 +1192,16 @@
       return Math.random();
     }
 
-    // Trả về tên dịch tương ứng hiển thị ngay dưới tên tiếng Việt
     function getTranslatedTitle(track, lang) {
       if (lang === "en") return track.enTitle;
       if (lang === "zh") return track.zhTitle;
       return `${track.enTitle} • ${track.zhTitle}`;
     }
 
-    function pickTrack(forceSecret = false) {
-      const useSecret = forceSecret || (secureRandom() < SECRET_RATE);
-      const pool = useSecret ? SECRET_TRACKS : HANOI_TRACKS;
-      let chosen = pool[Math.floor(secureRandom() * pool.length)];
-      if (currentTrack && pool.length > 1 && chosen.url === currentTrack.url) {
-        chosen = pool[(pool.indexOf(chosen) + 1) % pool.length];
+    function pickHanoiTrack() {
+      let chosen = HANOI_TRACKS[Math.floor(secureRandom() * HANOI_TRACKS.length)];
+      if (currentTrack && HANOI_TRACKS.length > 1 && chosen.url === currentTrack.url) {
+        chosen = HANOI_TRACKS[(HANOI_TRACKS.indexOf(chosen) + 1) % HANOI_TRACKS.length];
       }
       currentTrack = chosen;
       renderSuggestedTrack();
@@ -907,33 +1209,260 @@
 
     function renderSuggestedTrack() {
       const t = UI_TEXT[currentLang];
-      const track = currentTrack;
-      if (!track) return;
+      if (!currentTrack) return;
+      suggestionBadge.textContent = t.normalBadge;
+      trackName.textContent = currentTrack.title;
+      trackSubTitle.textContent = getTranslatedTitle(currentTrack, currentLang);
+      trackMeta.textContent = t.metaNormal(currentTrack.platform);
+      openTrackBtn.href = currentTrack.url;
+      openTrackBtn.textContent = t.openBtn(currentTrack.platform);
+      shuffleBtn.textContent = t.shuffleBtn;
+    }
 
-      suggestionBox.classList.toggle("is-secret", Boolean(track.isSecret));
-      suggestionBadge.textContent = track.isSecret ? t.secretBadge : t.normalBadge;
-      trackName.textContent = track.title;
-      trackSubTitle.textContent = getTranslatedTitle(track, currentLang);
-      trackMeta.textContent = t.metaNormal(track.platform);
+    function pickQuizQuestions() {
+      const indices = QUIZ_BANK.map((_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(secureRandom() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      return indices.slice(0, QUESTIONS_PER_ROUND);
+    }
 
-      secretContainer.innerHTML = "";
-      if (track.isSecret) {
-        const box = document.createElement("div");
-        box.className = "secret-details";
-        box.innerHTML = `
-          <p><strong>🇻🇳</strong> Chúc mừng bạn đã mở khóa bản Bí mật (Secret): <strong>Nhạc Cách mạng Việt Nam</strong> — Âm vang một thời.</p>
-          <p><strong>🇬🇧</strong> Congratulations! You've unlocked a Secret Track: <strong>Vietnamese Revolutionary Music</strong> — Timeless Echoes.</p>
-          <p><strong>🇹🇼</strong> 恭喜解鎖隱藏版（Secret）：<strong>越南革命樂章</strong> —— 歷史的迴響。</p>
-          <div class="sub-label">English Subtitles</div>
-          <p class="sub-lyrics"></p>
-        `;
-        box.querySelector(".sub-lyrics").textContent = track.subEn;
-        secretContainer.appendChild(box);
+    function startQuizRound() {
+      dailyState = loadDailyState();
+      if (dailyState.attemptsUsed >= MAX_DAILY_ATTEMPTS) {
+        renderSecretVault();
+        return;
+      }
+      quizActive = true;
+      quizQuestionIndices = pickQuizQuestions();
+      quizStep = 0;
+      lastWrongAttempt = false;
+      renderSecretVault();
+    }
+
+    function handleQuizAnswer(selectedOptionIndex) {
+      const qIndex = quizQuestionIndices[quizStep];
+      const questionObj = QUIZ_BANK[qIndex];
+
+      if (selectedOptionIndex === questionObj.answer) {
+        quizStep += 1;
+        if (quizStep >= quizQuestionIndices.length) {
+          // Hoàn thành 2/2 câu hỏi -> Mở khóa Secret Heritage!
+          quizActive = false;
+          dailyState.unlockedIndex = Math.floor(secureRandom() * SECRET_TRACKS.length);
+          saveDailyState(dailyState);
+        }
+      } else {
+        // Trả lời sai -> Trừ 1 lượt miễn phí trong ngày
+        quizActive = false;
+        dailyState.attemptsUsed += 1;
+        saveDailyState(dailyState);
+        lastWrongAttempt = true;
+      }
+      renderSecretVault();
+    }
+
+    function formatTimeUntilMidnight() {
+      const now = new Date();
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+      const diffSec = Math.max(0, Math.floor((midnight - now) / 1000));
+      const h = String(Math.floor(diffSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
+      const s = String(diffSec % 60).padStart(2, "0");
+      return { text: `${h}:${m}:${s}`, diffSec };
+    }
+
+    function stopCountdown() {
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+    }
+
+    function renderSecretVault() {
+      stopCountdown();
+      dailyState = loadDailyState();
+      const t = UI_TEXT[currentLang];
+      secretVault.innerHTML = "";
+
+      // TRẠNG THÁI 1: Đã mở khóa Secret Heritage
+      if (dailyState.unlockedIndex !== null && SECRET_TRACKS[dailyState.unlockedIndex]) {
+        secretVault.classList.add("unlocked");
+        const secret = SECRET_TRACKS[dailyState.unlockedIndex];
+
+        const badge = document.createElement("div");
+        badge.className = "vault-badge";
+        badge.textContent = t.unlockedBadge;
+
+        const title = document.createElement("h3");
+        title.className = "vault-title";
+        title.textContent = secret.title;
+
+        const sub = document.createElement("p");
+        sub.className = "secret-unlocked-sub";
+        sub.textContent = getTranslatedTitle(secret, currentLang);
+
+        const noteBox = document.createElement("div");
+        noteBox.className = "cultural-note-box";
+        const noteLabel = document.createElement("div");
+        noteLabel.className = "cultural-note-label";
+        noteLabel.textContent = t.noteLabel;
+        const noteP = document.createElement("p");
+        noteP.textContent = secret.note[currentLang] || secret.note.en;
+        noteBox.appendChild(noteLabel);
+        noteBox.appendChild(noteP);
+
+        const openBtn = document.createElement("a");
+        openBtn.className = "cta-btn cta-gold";
+        openBtn.href = secret.url;
+        openBtn.target = "_blank";
+        openBtn.rel = "noopener noreferrer";
+        openBtn.textContent = t.openBtn(secret.platform);
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "cta-btn cta-secret-next";
+        nextBtn.textContent = t.nextSecretBtn;
+        nextBtn.addEventListener("click", () => {
+          dailyState.unlockedIndex = (dailyState.unlockedIndex + 1) % SECRET_TRACKS.length;
+          saveDailyState(dailyState);
+          renderSecretVault();
+        });
+
+        secretVault.appendChild(badge);
+        secretVault.appendChild(title);
+        secretVault.appendChild(sub);
+        secretVault.appendChild(noteBox);
+        secretVault.appendChild(openBtn);
+        secretVault.appendChild(nextBtn);
+        return;
       }
 
-      openTrackBtn.href = track.url;
-      openTrackBtn.textContent = t.openBtn(track.platform);
-      shuffleBtn.textContent = t.shuffleBtn;
+      secretVault.classList.remove("unlocked");
+      const remaining = Math.max(0, MAX_DAILY_ATTEMPTS - dailyState.attemptsUsed);
+
+      // TRẠNG THÁI 2: Hết 2 lượt miễn phí hôm nay -> Đếm ngược đến 00:00 ngày mai
+      if (remaining === 0 && !quizActive) {
+        const badge = document.createElement("div");
+        badge.className = "vault-badge";
+        badge.textContent = t.cooldownBadge;
+
+        const title = document.createElement("h3");
+        title.className = "vault-title";
+        title.textContent = t.cooldownTitle;
+
+        const box = document.createElement("div");
+        box.className = "cooldown-box";
+
+        const label = document.createElement("p");
+        label.className = "cooldown-note";
+        label.textContent = t.cooldownLabel;
+
+        const timerEl = document.createElement("div");
+        timerEl.className = "countdown-timer";
+        timerEl.textContent = formatTimeUntilMidnight().text;
+
+        const note = document.createElement("p");
+        note.className = "cooldown-note";
+        note.textContent = t.cooldownNote;
+
+        box.appendChild(label);
+        box.appendChild(timerEl);
+        box.appendChild(note);
+
+        secretVault.appendChild(badge);
+        secretVault.appendChild(title);
+        secretVault.appendChild(box);
+
+        if (lastWrongAttempt) {
+          const fb = document.createElement("div");
+          fb.className = "quiz-feedback";
+          fb.textContent = t.wrongFeedback(0);
+          secretVault.appendChild(fb);
+        }
+
+        countdownInterval = setInterval(() => {
+          if (getTodayKey() !== dailyState.date) {
+            lastWrongAttempt = false;
+            renderSecretVault();
+            return;
+          }
+          timerEl.textContent = formatTimeUntilMidnight().text;
+        }, 1000);
+        return;
+      }
+
+      // TRẠNG THÁI 3: Đang trả lời câu đố
+      if (quizActive) {
+        const qObj = QUIZ_BANK[quizQuestionIndices[quizStep]];
+
+        const badge = document.createElement("div");
+        badge.className = "vault-badge";
+        badge.textContent = t.vaultLockedBadge;
+
+        const progress = document.createElement("div");
+        progress.className = "quiz-progress";
+        progress.textContent = t.quizStep(quizStep + 1, quizQuestionIndices.length);
+
+        const qText = document.createElement("p");
+        qText.className = "quiz-question";
+        qText.textContent = qObj.q[currentLang] || qObj.q.en;
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "quiz-options";
+        const labels = ["A", "B", "C", "D"];
+        (qObj.options[currentLang] || qObj.options.en).forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-option-btn";
+          btn.textContent = `${labels[idx]}. ${optText}`;
+          btn.addEventListener("click", () => handleQuizAnswer(idx));
+          optsWrap.appendChild(btn);
+        });
+
+        secretVault.appendChild(badge);
+        secretVault.appendChild(progress);
+        secretVault.appendChild(qText);
+        secretVault.appendChild(optsWrap);
+        return;
+      }
+
+      // TRẠNG THÁI 4: Màn hình mời bắt đầu giải đố
+      const badge = document.createElement("div");
+      badge.className = "vault-badge";
+      badge.textContent = t.vaultLockedBadge;
+
+      const title = document.createElement("h3");
+      title.className = "vault-title";
+      title.textContent = t.vaultLockedTitle;
+
+      const desc = document.createElement("p");
+      desc.className = "vault-desc";
+      desc.textContent = t.vaultLockedDesc;
+
+      const attempts = document.createElement("div");
+      attempts.className = "attempts-pill";
+      attempts.textContent = t.attemptsLeft(remaining, MAX_DAILY_ATTEMPTS);
+
+      const startBtn = document.createElement("button");
+      startBtn.type = "button";
+      startBtn.className = "cta-btn cta-open";
+      startBtn.textContent = lastWrongAttempt ? t.retryQuizBtn : t.startQuizBtn;
+      startBtn.addEventListener("click", startQuizRound);
+
+      secretVault.appendChild(badge);
+      secretVault.appendChild(title);
+      secretVault.appendChild(desc);
+      secretVault.appendChild(attempts);
+      secretVault.appendChild(startBtn);
+
+      if (lastWrongAttempt) {
+        const fb = document.createElement("div");
+        fb.className = "quiz-feedback";
+        fb.textContent = t.wrongFeedback(remaining);
+        secretVault.appendChild(fb);
+      }
     }
 
     function renderTracklist() {
@@ -978,12 +1507,6 @@
         ul.appendChild(li);
       });
       tracklistContent.appendChild(ul);
-
-      // Dòng gợi mở bí mật (không lộ tên 4 bài Secret)
-      const hintEl = document.createElement("p");
-      hintEl.className = "secret-mystery-hint";
-      hintEl.textContent = t.secretHint;
-      tracklistContent.appendChild(hintEl);
     }
 
     function renderLanguage(lang) {
@@ -1019,9 +1542,11 @@
       });
 
       renderSuggestedTrack();
+      renderSecretVault();
       renderTracklist();
     }
 
+    // Tự động dùng ảnh hanoi.jpg nếu bạn tải lên cùng thư mục GitHub
     const photoProbe = new Image();
     photoProbe.onload = () => {
       const frame = document.getElementById("visualFrame");
@@ -1031,16 +1556,24 @@
     };
     photoProbe.src = "hanoi.jpg";
 
-    shuffleBtn.addEventListener("click", () => pickTrack(false));
+    shuffleBtn.addEventListener("click", pickHanoiTrack);
     langButtons.forEach((btn) => {
       btn.addEventListener("click", () => renderLanguage(btn.dataset.lang));
     });
 
+    // Hỗ trợ tham số URL cho thuyết trình & kiểm thử (?reset=1, ?secret=1, ?lang=en/zh)
     const params = new URLSearchParams(window.location.search);
-    const urlLang = params.get("lang");
-    const forceSecret = params.get("secret") === "1";
+    if (params.get("reset") === "1") {
+      localStorage.removeItem(QUIZ_STORAGE_KEY);
+      dailyState = loadDailyState();
+    }
+    if (params.get("secret") === "1") {
+      dailyState.unlockedIndex = Math.floor(secureRandom() * SECRET_TRACKS.length);
+      saveDailyState(dailyState);
+    }
 
-    pickTrack(forceSecret);
+    const urlLang = params.get("lang");
+    pickHanoiTrack();
     renderLanguage(UI_TEXT[urlLang] ? urlLang : "vi");
   </script>
 </body>
