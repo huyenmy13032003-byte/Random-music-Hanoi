@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -40,7 +40,6 @@
         var(--cream);
     }
 
-    /* Thẻ Memory Card chuẩn phong cách "Olfactory Museum" */
     .card {
       position: relative;
       width: 100%;
@@ -57,7 +56,6 @@
       transition: all 0.35s ease;
     }
 
-    /* Phiên bản Đỏ Di Sản khi quay trúng bài Secret (Nhạc Đỏ) */
     .card.secret-card {
       background: linear-gradient(155deg, var(--heritage-red) 0%, var(--heritage-red-dark) 100%);
       color: var(--cream);
@@ -81,7 +79,6 @@
       color: var(--sunshine-yellow);
     }
 
-    /* Logo ảnh PNG chính thức của brand */
     .brand-logo {
       width: 86px;
       height: auto;
@@ -92,7 +89,6 @@
       transition: transform 0.3s ease, filter 0.3s ease;
     }
 
-    /* Nền Cream bo góc giúp logo nâu đậm nổi bật trên nền Đỏ Di Sản (Secret) */
     .secret-card .brand-logo {
       background: var(--cream);
       padding: 10px 14px;
@@ -137,7 +133,6 @@
       color: rgba(251, 240, 217, 0.85);
     }
 
-    /* Nhãn Chương 1: Hà Nội */
     .chapter-pill {
       display: inline-flex;
       align-items: center;
@@ -194,7 +189,6 @@
       color: #FFE4A8;
     }
 
-    /* Khung chúc mừng bản Secret (5%) */
     #secret-banner {
       display: none;
       margin: 0 0 20px;
@@ -272,7 +266,6 @@
       border-radius: 10px;
     }
 
-    /* Nút phát nhạc kiểu giọt phin vàng nắng */
     .play-wrapper {
       display: flex;
       flex-direction: column;
@@ -331,7 +324,6 @@
       box-shadow: 0 0 0 10px rgba(239, 159, 12, 0.28);
     }
 
-    /* Sóng âm thanh tối giản khi đang phát */
     .wave-bars {
       display: flex;
       align-items: flex-end;
@@ -372,7 +364,6 @@
       50% { height: 18px; }
     }
 
-    /* Khung video TikTok */
     #tiktok-box {
       display: none;
       margin: 0 0 16px;
@@ -399,7 +390,6 @@
       box-shadow: 0 8px 20px rgba(158, 27, 30, 0.28);
     }
 
-    /* Nút đổi bài */
     .btn-next {
       margin-top: 14px;
       background: transparent;
@@ -440,7 +430,6 @@
       color: rgba(251, 240, 217, 0.78);
     }
 
-    /* Thông báo hết lượt mời mua thêm cà phê */
     #coffee-notice {
       display: none;
       margin-top: 16px;
@@ -470,7 +459,6 @@
       margin-bottom: 0;
     }
 
-    /* Slogan cuối thẻ */
     .slogan-footer {
       margin-top: 22px;
       padding-top: 14px;
@@ -509,7 +497,6 @@
   <div id="musicCard" class="card">
     <div class="museum-tag">Olfactory Museum • Memory Card</div>
 
-    <!-- Logo chính thức của Scents of Nostalgia -->
     <img src="logo.png" alt="Scents of Nostalgia Logo" class="brand-logo">
 
     <h1 class="brand-title">Scents of Nostalgia</h1>
@@ -519,9 +506,9 @@
     <p class="chapter-theme">“Mùi Cà Phê Trong Sương Sớm Phố Cổ”</p>
     <div class="divider"></div>
 
-    <p id="status">Đang đánh thức giai điệu ký ức...</p>
+    <p id="status">Awakening a nostalgic melody...</p>
 
-    <!-- Khung chúc mừng + tên bài + lời sub tiếng Anh khi trúng Secret (5%) -->
+    <!-- Secret Banner (Total 3% drop rate across all Secret tracks) -->
     <div id="secret-banner">
       <span class="secret-badge">★ Secret Heritage Unlocked ★</span>
       <p><strong>🇻🇳</strong> Chúc mừng bạn đã trúng bản Bí mật (Secret): <strong>Nhạc Cách mạng Việt Nam</strong> — Âm vang một thời.</p>
@@ -536,27 +523,27 @@
       </div>
     </div>
 
-    <!-- Trình phát cho nhạc YouTube (chỉ phát âm thanh) -->
+    <!-- YouTube Audio Player -->
     <div id="yt-controls" class="play-wrapper">
-      <button id="playBtn" class="btn-play" disabled aria-label="Phát hoặc tạm dừng nhạc">▶</button>
+      <button id="playBtn" class="btn-play" disabled aria-label="Play or pause music">▶</button>
       <div class="wave-bars" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span>
       </div>
     </div>
 
-    <!-- Trình phát cho video TikTok -->
+    <!-- TikTok Video Player -->
     <div id="tiktok-box">
       <iframe id="tiktok-frame" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-      <a id="tiktok-link" class="btn-tiktok" href="#" target="_blank" rel="noopener">▶ Xem video ký ức TikTok</a>
+      <a id="tiktok-link" class="btn-tiktok" href="#" target="_blank" rel="noopener">▶ Watch TikTok Memory</a>
     </div>
 
-    <!-- Nút đổi bài -->
+    <!-- Reroll Button (English) -->
     <div id="reroll-area">
-      <button id="nextBtn" class="btn-next">↻ Mở thêm một miền ký ức khác</button>
+      <button id="nextBtn" class="btn-next">↻ Unlock Another Memory</button>
       <p id="rerollInfo" class="reroll-info"></p>
     </div>
 
-    <!-- Thông báo hết lượt bằng 3 ngôn ngữ -->
+    <!-- Max Plays Reached Notice (3 Languages) -->
     <div id="coffee-notice">
       <p><strong>☕ 🇻🇳</strong> Bạn đã hết số lần trải nghiệm (tối đa 2 lượt phát). Hãy thưởng thức thêm một cốc cà phê <strong>Mùi Nhớ</strong> nữa để mở khóa thêm nhiều ký ức âm thanh nhé!</p>
       <p><strong>☕ 🇬🇧</strong> You've reached the maximum of 2 experiences. Enjoy another cup of <strong>Scents of Nostalgia</strong> to unlock more audio memories!</p>
@@ -569,13 +556,14 @@
     </div>
   </div>
 
-  <!-- Khung YouTube ẩn -->
+  <!-- Hidden YouTube Player -->
   <div id="yt-hidden">
     <div id="player"></div>
   </div>
 
   <script>
     const MAX_PLAYS = 2;
+    const SECRET_RATE = 0.03; // Tổng tỉ lệ trúng Secret là 3% (trong khoảng 2-5%)
     const STORAGE_KEY = "chapter1_hanoi_total_plays";
     const VIP_KEY = "chapter1_hanoi_vip";
 
@@ -595,7 +583,28 @@
     const rerollInfo = document.getElementById("rerollInfo");
     const coffeeNotice = document.getElementById("coffee-notice");
 
-    // Chế độ Admin (?vip=1 để bật không giới hạn, ?vip=0 để tắt)
+    // Hàm tạo số ngẫu nhiên đều trong [0, 1)
+    function secureRandom() {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return arr[0] / 4294967296;
+      }
+      return Math.random();
+    }
+
+    // Khi bấm đổi bài, xóa ?secret=1 (nếu đang test) để random thật sự
+    function reloadClean() {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("secret")) {
+        url.searchParams.delete("secret");
+        window.location.href = url.toString();
+      } else {
+        location.reload();
+      }
+    }
+
+    // Admin mode (?vip=1 to enable unlimited, ?vip=0 to disable)
     const params = new URLSearchParams(window.location.search);
     if (params.get("vip") === "1") {
       localStorage.setItem(VIP_KEY, "true");
@@ -605,19 +614,18 @@
     }
     const isVip = localStorage.getItem(VIP_KEY) === "true";
 
-    // Kiểm tra tổng số lần đã mở/quét mã trên thiết bị này
     let usedPlays = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10);
 
     if (!isVip && usedPlays >= MAX_PLAYS) {
       ytControls.style.display = "none";
       tiktokBox.style.display = "none";
       rerollArea.style.display = "none";
-      statusEl.textContent = "Bạn đã hoàn thành 2 lượt trải nghiệm ký ức";
+      statusEl.textContent = "You've completed your 2 memory experiences";
       coffeeNotice.style.display = "block";
     } else {
       if (isVip) {
-        rerollInfo.textContent = "Chế độ Admin • Không giới hạn lượt";
-        nextBtn.addEventListener("click", () => location.reload());
+        rerollInfo.textContent = "Admin Mode • Unlimited plays";
+        nextBtn.addEventListener("click", reloadClean);
       } else {
         usedPlays += 1;
         localStorage.setItem(STORAGE_KEY, String(usedPlays));
@@ -626,13 +634,13 @@
           rerollArea.style.display = "none";
           coffeeNotice.style.display = "block";
         } else {
-          const conLai = MAX_PLAYS - usedPlays;
-          rerollInfo.textContent = `Lượt ${usedPlays}/${MAX_PLAYS} • Còn ${conLai} lượt đổi ký ức`;
-          nextBtn.addEventListener("click", () => location.reload());
+          const remaining = MAX_PLAYS - usedPlays;
+          rerollInfo.textContent = `Play ${usedPlays}/${MAX_PLAYS} • ${remaining} replay left`;
+          nextBtn.addEventListener("click", reloadClean);
         }
       }
 
-      // Danh sách 4 bài Secret - Nhạc Đỏ (tổng tỉ lệ 5%) kèm tên và lời dịch tiếng Anh
+      // 4 Secret tracks (combined drop rate: 3% total, i.e., 0.75% each)
       const danhSachSecret = [
         {
           type: "youtube",
@@ -672,7 +680,7 @@
         }
       ];
 
-      // Danh sách 12 bài thường - Hà Nội (95% chia đều)
+      // 12 regular Hanoi tracks (combined drop rate: 97%)
       const danhSachThuong = [
         { type: "youtube", id: "7xjQ1OHE0Jw", start: 66 }, // Thư pháp x Hello Việt Nam x Tôi yêu
         { type: "youtube", id: "jniKmPHQoHE", start: 60 }, // Nồng nàn Hà Nội
@@ -688,11 +696,11 @@
         { type: "tiktok",  url: "https://vt.tiktok.com/ZSsYHfP7H/", videoId: "7687293873881681172" }  // Sound 2
       ];
 
-      // Tỉ lệ 5% vào danh sách Secret (thêm ?secret=1 vào link để xem thử giao diện Secret)
       const forceSecret = params.get("secret") === "1";
-      const baiHat = (forceSecret || Math.random() < 0.05)
-        ? danhSachSecret[Math.floor(Math.random() * danhSachSecret.length)]
-        : danhSachThuong[Math.floor(Math.random() * danhSachThuong.length)];
+      const isSecretRoll = forceSecret || (secureRandom() < SECRET_RATE);
+      const baiHat = isSecretRoll
+        ? danhSachSecret[Math.floor(secureRandom() * danhSachSecret.length)]
+        : danhSachThuong[Math.floor(secureRandom() * danhSachThuong.length)];
 
       if (baiHat.isSecret) {
         musicCard.classList.add("secret-card");
@@ -712,10 +720,10 @@
           tiktokFrame.style.display = "block";
           tiktokFrame.src = `https://www.tiktok.com/embed/v2/${baiHat.videoId}`;
           tiktokLink.style.display = "none";
-          statusEl.textContent = "Chạm vào khung bên dưới để lắng nghe ký ức";
+          statusEl.textContent = "Tap the video below to listen to this memory";
         } else {
           tiktokLink.href = baiHat.url;
-          statusEl.textContent = "Chạm nút bên dưới để xem video ký ức";
+          statusEl.textContent = "Tap below to watch this TikTok memory";
         }
       } else {
         const tag = document.createElement("script");
@@ -736,31 +744,31 @@
           events: {
             onReady: () => {
               playBtn.disabled = false;
-              statusEl.textContent = "Chạm để đánh thức giai điệu Hà Nội";
+              statusEl.textContent = "Tap to awaken a melody of Hanoi";
             },
             onError: () => {
               if (!isVip) {
                 localStorage.setItem(STORAGE_KEY, String(Math.max(0, usedPlays - 1)));
               }
-              statusEl.textContent = "Giai điệu này đang bận, đang mở ký ức khác...";
-              setTimeout(() => location.reload(), 800);
+              statusEl.textContent = "Track unavailable, unlocking another memory...";
+              setTimeout(reloadClean, 800);
             },
             onStateChange: (event) => {
               if (event.data === YT.PlayerState.PLAYING) {
                 isPlaying = true;
                 playBtn.textContent = "⏸";
                 musicCard.classList.add("is-playing");
-                statusEl.textContent = "Đang phát giai điệu ký ức...";
+                statusEl.textContent = "Playing your nostalgic melody...";
               } else if (event.data === YT.PlayerState.PAUSED) {
                 isPlaying = false;
                 playBtn.textContent = "▶";
                 musicCard.classList.remove("is-playing");
-                statusEl.textContent = "Đã tạm dừng";
+                statusEl.textContent = "Paused";
               } else if (event.data === YT.PlayerState.ENDED) {
                 isPlaying = false;
                 playBtn.textContent = "▶";
                 musicCard.classList.remove("is-playing");
-                statusEl.textContent = "Giai điệu vừa khép lại";
+                statusEl.textContent = "Melody ended";
               }
             }
           }
