@@ -144,7 +144,6 @@
       margin-bottom: 12px;
     }
 
-    /* Khung hình ảnh / Postcard Hà Nội */
     .visual-frame {
       position: relative;
       width: 100%;
@@ -229,7 +228,6 @@
       background: linear-gradient(90deg, transparent, rgba(59, 20, 14, 0.25), transparent);
     }
 
-    /* Hộp gợi ý 1 ký ức âm thanh ngẫu nhiên từ list hiện tại */
     .suggestion-box {
       padding: 18px 16px;
       border-radius: 18px;
@@ -239,7 +237,6 @@
       transition: all 0.3s ease;
     }
 
-    /* Phiên bản Đỏ Di Sản khi quay trúng 1 trong 4 bài Nhạc Cách mạng (3%) */
     .suggestion-box.is-secret {
       background: linear-gradient(155deg, var(--heritage-red) 0%, var(--heritage-red-dark) 100%);
       border-color: var(--sunshine-yellow);
@@ -278,17 +275,31 @@
       color: #FFD97D;
     }
 
+    /* Tên dịch tiếng Anh / tiếng Trung dưới tên tiếng Việt */
+    .track-sub-title {
+      font-family: "Be Vietnam Pro", "Noto Serif TC", sans-serif;
+      font-size: 12.5px;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--forest-green);
+      margin: 0 0 8px;
+      line-height: 1.45;
+    }
+
+    .suggestion-box.is-secret .track-sub-title {
+      color: #FFE8A3;
+    }
+
     .track-meta {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--coffee-muted);
       margin: 0 0 14px;
     }
 
     .suggestion-box.is-secret .track-meta {
-      color: rgba(251, 240, 217, 0.88);
+      color: rgba(251, 240, 217, 0.85);
     }
 
-    /* Khối lời chúc & phụ đề tiếng Anh chỉ tạo khi trúng Secret */
     .secret-details {
       text-align: left;
       margin: 0 0 14px;
@@ -385,7 +396,6 @@
       color: var(--heritage-red-dark);
     }
 
-    /* Nút mở trọn Playlist 10 bài YouTube */
     .cta-playlist {
       background: var(--forest-green);
       color: var(--cream);
@@ -397,7 +407,6 @@
       background: var(--forest-green-dark);
     }
 
-    /* Danh sách mở rộng đủ cả 16 bài (YouTube & TikTok) */
     details.tracklist-drawer {
       text-align: left;
       border-radius: 14px;
@@ -447,22 +456,20 @@
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .track-links a {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
+      gap: 10px;
+      padding: 9px 11px;
       border-radius: 10px;
       background: var(--cream-card);
       border: 1px solid rgba(59, 20, 14, 0.1);
       color: var(--coffee-brown);
       text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 500;
       transition: border-color 0.2s ease, transform 0.15s ease;
     }
 
@@ -471,11 +478,33 @@
       transform: translateX(2px);
     }
 
+    .track-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .track-vi {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--coffee-brown);
+      line-height: 1.35;
+    }
+
+    .track-i18n {
+      font-family: "Be Vietnam Pro", "Noto Serif TC", sans-serif;
+      font-size: 11px;
+      font-style: italic;
+      color: var(--coffee-muted);
+      line-height: 1.35;
+    }
+
     .platform-pill {
       flex-shrink: 0;
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: var(--cream-soft);
       color: var(--coffee-muted);
@@ -489,6 +518,17 @@
     .platform-pill.tt {
       background: rgba(59, 78, 43, 0.14);
       color: var(--forest-green);
+    }
+
+    .secret-mystery-hint {
+      margin: 10px 0 2px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(158, 27, 30, 0.08);
+      border: 1px dashed rgba(158, 27, 30, 0.35);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--heritage-red);
     }
 
     .legal-note {
@@ -573,10 +613,11 @@
 
     <div class="divider"></div>
 
-    <!-- Hộp gợi ý 1 ký ức âm thanh (mở trực tiếp trên app cá nhân YouTube / TikTok) -->
+    <!-- Hộp gợi ý 1 ký ức âm thanh (3% tỉ lệ mở khóa 4 bài Secret bí mật) -->
     <section class="suggestion-box" id="suggestionBox">
       <div class="suggestion-badge" id="suggestionBadge"></div>
       <h3 class="track-name" id="trackName"></h3>
+      <p class="track-sub-title" id="trackSubTitle"></p>
       <p class="track-meta" id="trackMeta"></p>
       <div id="secretContainer"></div>
 
@@ -584,10 +625,10 @@
       <button id="shuffleBtn" class="cta-btn cta-shuffle" type="button"></button>
     </section>
 
-    <!-- Nút mở trọn Playlist 10 bài Hà Nội trên YouTube -->
+    <!-- Nút mở trọn Playlist Scents of Nostalgia — Chapter 01: Hanoi trên YouTube -->
     <a id="playlistBtn" class="cta-btn cta-playlist" href="#" target="_blank" rel="noopener noreferrer"></a>
 
-    <!-- Danh sách mở rộng toàn bộ 16 bài (10 YouTube Hà Nội + 2 TikTok + 4 Di sản) -->
+    <!-- Danh sách mở rộng CHỈ hiện 12 ký ức Hà Nội (ẩn hoàn toàn 4 bài Secret) -->
     <details class="tracklist-drawer">
       <summary id="drawerSummary"></summary>
       <div id="tracklistContent"></div>
@@ -602,63 +643,153 @@
   </main>
 
   <script>
-    const SECRET_RATE = 0.03; // 3% tỉ lệ gợi ý thẻ Secret (Nhạc Đỏ)
+    // Link Playlist YouTube chính chủ: Scents of Nostalgia — Chapter 01: Hanoi
+    const CUSTOM_YOUTUBE_PLAYLIST = "https://youtube.com/playlist?list=PLHgnOWsYQXDw&si=5alcAVAFTh_l6aqv";
 
-    // Danh sách 12 ký ức Hà Nội hiện tại của bạn (10 YouTube + 2 TikTok)
+    const SECRET_RATE = 0.03; // 3% tỉ lệ mở khóa 1 trong 4 bài Secret bí mật
+
+    // Danh sách 12 ký ức Hà Nội (hiển thị công khai kèm tên tiếng Anh & tiếng Trung phồn thể)
     const HANOI_TRACKS = [
-      { title: "Thư pháp x Hello Việt Nam x Tôi yêu", platform: "YouTube", url: "https://youtu.be/7xjQ1OHE0Jw?t=66", ytId: "7xjQ1OHE0Jw" },
-      { title: "Nồng nàn Hà Nội", platform: "YouTube", url: "https://youtu.be/jniKmPHQoHE?t=60", ytId: "jniKmPHQoHE" },
-      { title: "Hà Nội 12 mùa hoa", platform: "YouTube", url: "https://youtu.be/wwzjoewz73s?t=27", ytId: "wwzjoewz73s" },
-      { title: "Đám cưới trên đường quê", platform: "YouTube", url: "https://youtu.be/o1uWwjoYntM?t=27", ytId: "o1uWwjoYntM" },
-      { title: "Hà Nội niềm tin và hi vọng", platform: "YouTube", url: "https://youtu.be/JVKkuRw9Ges?t=76", ytId: "JVKkuRw9Ges" },
-      { title: "Mộng Chiều Xuân", platform: "YouTube", url: "https://youtu.be/4uZPym0Hcm0", ytId: "4uZPym0Hcm0" },
-      { title: "Hát mãi khúc quân hành", platform: "YouTube", url: "https://youtu.be/TxIosrmNpb0?t=58", ytId: "TxIosrmNpb0" },
-      { title: "Non nước hữu tình", platform: "YouTube", url: "https://youtu.be/iwfORnkqlRo?t=31", ytId: "iwfORnkqlRo" },
-      { title: "Hà Nội xịn", platform: "YouTube", url: "https://youtu.be/g5xH-xh6lk0?t=6", ytId: "g5xH-xh6lk0" },
-      { title: "Thủ Đô Cypher", platform: "YouTube", url: "https://youtu.be/yET2SBRuNm0?t=10", ytId: "yET2SBRuNm0" },
-      { title: "Âm thanh Hà Nội #1 (Sound 1)", platform: "TikTok", url: "https://vt.tiktok.com/ZSsYH6sYg/" },
-      { title: "Âm thanh Hà Nội #2 (Sound 2)", platform: "TikTok", url: "https://vt.tiktok.com/ZSsYHfP7H/" }
+      {
+        title: "Thư pháp x Hello Việt Nam x Tôi yêu",
+        enTitle: "Calligraphy x Hello Vietnam x I Love",
+        zhTitle: "書法 × 你好越南 × 我愛",
+        platform: "YouTube",
+        url: "https://youtu.be/7xjQ1OHE0Jw?si=UGGaG_fhwRzi-JtN&t=66",
+        ytId: "7xjQ1OHE0Jw"
+      },
+      {
+        title: "Nồng nàn Hà Nội",
+        enTitle: "Passionate Hanoi",
+        zhTitle: "濃情河內",
+        platform: "YouTube",
+        url: "https://youtu.be/jniKmPHQoHE?si=pa_y5zN36IKsJmb-&t=60",
+        ytId: "jniKmPHQoHE"
+      },
+      {
+        title: "Hà Nội 12 mùa hoa",
+        enTitle: "Hanoi’s Twelve Seasons of Flowers",
+        zhTitle: "河內十二花季",
+        platform: "YouTube",
+        url: "https://youtu.be/wwzjoewz73s?si=bRDHwjdEOwbYcJ6K&t=27",
+        ytId: "wwzjoewz73s"
+      },
+      {
+        title: "Đám cưới trên đường quê",
+        enTitle: "A Wedding on a Country Road",
+        zhTitle: "鄉間小路的婚禮",
+        platform: "YouTube",
+        url: "https://youtu.be/o1uWwjoYntM?si=w8VuK0wCQ4TsTu4q&t=27",
+        ytId: "o1uWwjoYntM"
+      },
+      {
+        title: "Hà Nội niềm tin và hi vọng",
+        enTitle: "Hanoi, Faith and Hope",
+        zhTitle: "河內：信念與希望",
+        platform: "YouTube",
+        url: "https://youtu.be/JVKkuRw9Ges?si=v9uS7bT2xZyRGKcF&t=76",
+        ytId: "JVKkuRw9Ges"
+      },
+      {
+        title: "Mộng Chiều Xuân",
+        enTitle: "Spring Afternoon Dream",
+        zhTitle: "春午之夢",
+        platform: "YouTube",
+        url: "https://youtu.be/4uZPym0Hcm0?si=mCLiV0oOjhScCF_I",
+        ytId: "4uZPym0Hcm0"
+      },
+      {
+        title: "Hát mãi khúc quân hành",
+        enTitle: "Forever Singing the Marching Song",
+        zhTitle: "永遠唱響行軍曲",
+        platform: "YouTube",
+        url: "https://youtu.be/TxIosrmNpb0?si=SIx0w9CLD4CVH9aK&t=58",
+        ytId: "TxIosrmNpb0"
+      },
+      {
+        title: "Non nước hữu tình",
+        enTitle: "Charming Homeland Landscape",
+        zhTitle: "錦繡山河",
+        platform: "YouTube",
+        url: "https://youtu.be/iwfORnkqlRo?si=_Q5rbf4kD3iFYuMT&t=31",
+        ytId: "iwfORnkqlRo"
+      },
+      {
+        title: "Hà Nội xịn",
+        enTitle: "Authentic Hanoi",
+        zhTitle: "道地河內",
+        platform: "YouTube",
+        url: "https://youtu.be/g5xH-xh6lk0?si=RhN2VFdUqauAFTlx&t=6",
+        ytId: "g5xH-xh6lk0"
+      },
+      {
+        title: "Thủ Đô Cypher",
+        enTitle: "Capital Cypher (Hanoi Rap)",
+        zhTitle: "首都 Cypher（河內饒舌）",
+        platform: "YouTube",
+        url: "https://youtu.be/yET2SBRuNm0?si=EBO2_2RYFcMNCQXc&t=10",
+        ytId: "yET2SBRuNm0"
+      },
+      {
+        title: "Âm thanh Hà Nội #1",
+        enTitle: "Hanoi Street Soundscape #1",
+        zhTitle: "河內街頭聲音記憶 #1",
+        platform: "TikTok",
+        url: "https://vt.tiktok.com/ZSsYH6sYg/"
+      },
+      {
+        title: "Âm thanh Hà Nội #2",
+        enTitle: "Hanoi Street Soundscape #2",
+        zhTitle: "河內街頭聲音記憶 #2",
+        platform: "TikTok",
+        url: "https://vt.tiktok.com/ZSsYHfP7H/"
+      }
     ];
 
-    // Danh sách 4 ca khúc Secret - Nhạc Cách mạng Việt Nam
+    // Danh sách 4 ca khúc Secret (ẩn khỏi danh sách công khai, chỉ mở khóa ngẫu nhiên 3%)
     const SECRET_TRACKS = [
       {
         title: "Đất nước trọn niềm vui",
         enTitle: "A Nation Filled with Complete Joy",
+        zhTitle: "舉國歡騰",
         platform: "YouTube",
-        url: "https://youtu.be/Qoljzk2Hio0?t=25",
+        url: "https://youtu.be/Qoljzk2Hio0?si=90RwnB-He5TUTERm&t=25",
         isSecret: true,
         subEn: "We march beneath ten thousand golden stars and a forest of flags,\nFilled with boundless joy as footsteps gather as one.\nAfter years of steadfast faith and longing,\nThe day of reunion and complete joy has finally arrived."
       },
       {
         title: "Tiến về Hà Nội",
         enTitle: "Marching Toward Hanoi",
+        zhTitle: "進軍河內",
         platform: "YouTube",
-        url: "https://youtu.be/JqCcml9QvIQ?t=46",
+        url: "https://youtu.be/JqCcml9QvIQ?si=7Ua407WgrDwMULGW&t=46",
         isSecret: true,
         subEn: "Wave after wave, the troops march onward like ocean tides,\nReturning in joy to the city of five ancient gates.\nFlags flutter proudly above the streets of Hanoi,\nWelcoming our beloved homeland into a bright new dawn."
       },
       {
         title: "Thịnh vượng Việt Nam sáng ngời",
         enTitle: "Radiant & Prosperous Vietnam",
+        zhTitle: "繁榮閃耀的越南",
         platform: "YouTube",
-        url: "https://youtu.be/Buon-4vkZAI",
+        url: "https://youtu.be/Buon-4vkZAI?si=5aC1iBpilIb35Zom",
         isSecret: true,
         subEn: "Vietnam shines brightly through timeless songs,\nOf green bamboo, deep forests, vast seas, and towering peaks.\nFrom ancient heroes to the Declaration of Independence,\nMay Vietnam shine in eternal prosperity and peace."
       },
       {
         title: "Bác Hồ người cho em tất cả",
         enTitle: "Uncle Ho, Who Gave Us Everything",
+        zhTitle: "胡伯伯：給予我們一切的人",
         platform: "YouTube",
-        url: "https://youtu.be/F8a3NvCFlwk?t=155",
+        url: "https://youtu.be/F8a3NvCFlwk?si=h_YPBYEPerV9qla4&t=155",
         isSecret: true,
         subEn: "The morning sun brings the gentle light of dawn,\nThe moonlight graces every peaceful night.\nYet there is one thing we hold closest to our hearts:\nThe one who gave us everything is Uncle Ho."
       }
     ];
 
-    // Tự động ghép 10 video YouTube Hà Nội thành 1 Playlist mở thẳng sang YouTube
     const YT_HANOI_IDS = HANOI_TRACKS.filter(t => t.ytId).map(t => t.ytId).join(",");
-    const FULL_YOUTUBE_PLAYLIST = `https://www.youtube.com/watch_videos?video_ids=${YT_HANOI_IDS}`;
+    const FULL_YOUTUBE_PLAYLIST = CUSTOM_YOUTUBE_PLAYLIST.trim()
+      ? CUSTOM_YOUTUBE_PLAYLIST.trim()
+      : `https://www.youtube.com/watch_videos?video_ids=${YT_HANOI_IDS}`;
 
     const UI_TEXT = {
       vi: {
@@ -676,9 +807,9 @@
         openBtn: (p) => `▶ Nghe trên ${p}`,
         shuffleBtn: "↻ Gợi ý một ký ức âm thanh khác",
         playlistBtn: "♫ Mở trọn Playlist Chương 1 trên YouTube (10 bài)",
-        drawerSummary: "Xem toàn bộ danh sách 16 ký ức âm thanh",
+        drawerSummary: "Xem danh sách 12 ký ức Hà Nội",
         groupHanoi: "Chương 1: Ký ức Hà Nội (12 bài)",
-        groupHeritage: "Bộ sưu tập Di sản • Nhạc Cách mạng (4 bài)",
+        secretHint: "★ Ngoài ra còn 4 bản Bí mật (Secret Heritage) được ẩn riêng — chỉ mở khóa ngẫu nhiên với tỉ lệ 3% khi bấm nút gợi ý phía trên.",
         legalNote: "Tất cả liên kết mở trực tiếp sang ứng dụng YouTube / TikTok cá nhân của bạn — hoàn toàn miễn phí và không giới hạn lượt nghe."
       },
       en: {
@@ -696,9 +827,9 @@
         openBtn: (p) => `▶ Listen on ${p}`,
         shuffleBtn: "↻ Suggest Another Audio Memory",
         playlistBtn: "♫ Open Full Chapter 1 YouTube Playlist (10 tracks)",
-        drawerSummary: "Browse all 16 curated audio memories",
+        drawerSummary: "Browse all 12 Hanoi audio memories",
         groupHanoi: "Chapter 1: Memories of Hanoi (12 tracks)",
-        groupHeritage: "Heritage Collection • Revolutionary Classics (4 tracks)",
+        secretHint: "★ Plus 4 hidden Secret Heritage tracks — exclusively unlocked at random (3% chance) via the suggestion card above.",
         legalNote: "All links open directly in your personal YouTube or TikTok app — completely free with unlimited listening."
       },
       zh: {
@@ -716,9 +847,9 @@
         openBtn: (p) => `▶ 前往 ${p} 收聽`,
         shuffleBtn: "↻ 換一首聲音記憶推薦",
         playlistBtn: "♫ 在 YouTube 開啟第一章完整歌單（10 首）",
-        drawerSummary: "瀏覽全部 16 首聲音記憶清單",
+        drawerSummary: "瀏覽全部 12 首河內聲音記憶",
         groupHanoi: "第一章：河內記憶（12 首）",
-        groupHeritage: "特別推薦：越南歷史經典樂章（4 首）",
+        secretHint: "★ 另有 4 首隱藏版歷史樂章（Secret），僅在點擊上方隨機推薦時有 3% 機率解鎖。",
         legalNote: "所有連結皆直接跳轉至您個人的 YouTube 或 TikTok 應用程式播放，完全免費且不限次數。"
       }
     };
@@ -731,6 +862,7 @@
     const suggestionBox = document.getElementById("suggestionBox");
     const suggestionBadge = document.getElementById("suggestionBadge");
     const trackName = document.getElementById("trackName");
+    const trackSubTitle = document.getElementById("trackSubTitle");
     const trackMeta = document.getElementById("trackMeta");
     const secretContainer = document.getElementById("secretContainer");
     const openTrackBtn = document.getElementById("openTrackBtn");
@@ -755,11 +887,17 @@
       return Math.random();
     }
 
+    // Trả về tên dịch tương ứng hiển thị ngay dưới tên tiếng Việt
+    function getTranslatedTitle(track, lang) {
+      if (lang === "en") return track.enTitle;
+      if (lang === "zh") return track.zhTitle;
+      return `${track.enTitle} • ${track.zhTitle}`;
+    }
+
     function pickTrack(forceSecret = false) {
       const useSecret = forceSecret || (secureRandom() < SECRET_RATE);
       const pool = useSecret ? SECRET_TRACKS : HANOI_TRACKS;
       let chosen = pool[Math.floor(secureRandom() * pool.length)];
-      // Tránh lặp lại đúng bài vừa hiển thị khi bấm gợi ý khác
       if (currentTrack && pool.length > 1 && chosen.url === currentTrack.url) {
         chosen = pool[(pool.indexOf(chosen) + 1) % pool.length];
       }
@@ -775,9 +913,8 @@
       suggestionBox.classList.toggle("is-secret", Boolean(track.isSecret));
       suggestionBadge.textContent = track.isSecret ? t.secretBadge : t.normalBadge;
       trackName.textContent = track.title;
-      trackMeta.textContent = track.isSecret
-        ? `${track.enTitle} • ${t.metaNormal(track.platform)}`
-        : t.metaNormal(track.platform);
+      trackSubTitle.textContent = getTranslatedTitle(track, currentLang);
+      trackMeta.textContent = t.metaNormal(track.platform);
 
       secretContainer.innerHTML = "";
       if (track.isSecret) {
@@ -803,40 +940,50 @@
       const t = UI_TEXT[currentLang];
       tracklistContent.innerHTML = "";
 
-      const sections = [
-        { heading: t.groupHanoi, items: HANOI_TRACKS },
-        { heading: t.groupHeritage, items: SECRET_TRACKS }
-      ];
+      const headingEl = document.createElement("div");
+      headingEl.className = "list-group-title";
+      headingEl.textContent = t.groupHanoi;
+      tracklistContent.appendChild(headingEl);
 
-      sections.forEach((section) => {
-        const headingEl = document.createElement("div");
-        headingEl.className = "list-group-title";
-        headingEl.textContent = section.heading;
-        tracklistContent.appendChild(headingEl);
+      const ul = document.createElement("ul");
+      ul.className = "track-links";
+      HANOI_TRACKS.forEach((item) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
 
-        const ul = document.createElement("ul");
-        ul.className = "track-links";
-        section.items.forEach((item) => {
-          const li = document.createElement("li");
-          const a = document.createElement("a");
-          a.href = item.url;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
+        const infoWrap = document.createElement("div");
+        infoWrap.className = "track-info";
 
-          const titleSpan = document.createElement("span");
-          titleSpan.textContent = item.title;
+        const viSpan = document.createElement("span");
+        viSpan.className = "track-vi";
+        viSpan.textContent = item.title;
 
-          const pill = document.createElement("span");
-          pill.className = `platform-pill ${item.platform === "TikTok" ? "tt" : "yt"}`;
-          pill.textContent = item.platform;
+        const i18nSpan = document.createElement("span");
+        i18nSpan.className = "track-i18n";
+        i18nSpan.textContent = getTranslatedTitle(item, currentLang);
 
-          a.appendChild(titleSpan);
-          a.appendChild(pill);
-          li.appendChild(a);
-          ul.appendChild(li);
-        });
-        tracklistContent.appendChild(ul);
+        infoWrap.appendChild(viSpan);
+        infoWrap.appendChild(i18nSpan);
+
+        const pill = document.createElement("span");
+        pill.className = `platform-pill ${item.platform === "TikTok" ? "tt" : "yt"}`;
+        pill.textContent = item.platform;
+
+        a.appendChild(infoWrap);
+        a.appendChild(pill);
+        li.appendChild(a);
+        ul.appendChild(li);
       });
+      tracklistContent.appendChild(ul);
+
+      // Dòng gợi mở bí mật (không lộ tên 4 bài Secret)
+      const hintEl = document.createElement("p");
+      hintEl.className = "secret-mystery-hint";
+      hintEl.textContent = t.secretHint;
+      tracklistContent.appendChild(hintEl);
     }
 
     function renderLanguage(lang) {
@@ -875,7 +1022,6 @@
       renderTracklist();
     }
 
-    // Tự động hiển thị ảnh thật nếu bạn tải file hanoi.jpg lên cùng thư mục GitHub
     const photoProbe = new Image();
     photoProbe.onload = () => {
       const frame = document.getElementById("visualFrame");
