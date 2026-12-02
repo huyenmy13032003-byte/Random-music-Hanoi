@@ -228,7 +228,6 @@
       background: linear-gradient(90deg, transparent, rgba(59, 20, 14, 0.25), transparent);
     }
 
-    /* Khung gợi ý ký ức Hà Nội (miễn phí, không giới hạn) */
     .suggestion-box {
       padding: 18px 16px;
       border-radius: 18px;
@@ -275,7 +274,6 @@
       margin: 0 0 14px;
     }
 
-    /* Khung Thử thách Giải đố Văn hóa & Giới hạn thời gian (Secret Vault) */
     .secret-vault {
       padding: 18px 16px;
       border-radius: 18px;
@@ -742,7 +740,7 @@
       <button id="shuffleBtn" class="cta-btn cta-shuffle" type="button"></button>
     </section>
 
-    <!-- Thử thách Giải đố Văn hóa + Giới hạn thời gian (Mở khóa Secret Heritage hợp lệ) -->
+    <!-- Thử thách Giải đố 4 câu về Cà phê & Văn hóa Hà Nội + Giới hạn thời gian -->
     <section class="secret-vault" id="secretVault"></section>
 
     <!-- Nút mở trọn Playlist Scents of Nostalgia — Chapter 01: Hanoi trên YouTube -->
@@ -767,10 +765,10 @@
     // Playlist YouTube chính chủ: Scents of Nostalgia — Chapter 01: Hanoi
     const CUSTOM_YOUTUBE_PLAYLIST = "https://youtube.com/playlist?list=PLHgnOWsYQXDw&si=5alcAVAFTh_l6aqv";
 
-    // Cấu hình Thử thách Giải đố & Giới hạn thời gian (Miễn phí, reset mỗi 00:00 hàng ngày)
+    // Cấu hình Thử thách Giải đố 4 câu & Giới hạn thời gian (Miễn phí, reset mỗi 00:00 hàng ngày)
     const MAX_DAILY_ATTEMPTS = 2;
-    const QUESTIONS_PER_ROUND = 2;
-    const QUIZ_STORAGE_KEY = "scents_hanoi_quiz_state_v1";
+    const QUESTIONS_PER_ROUND = 4;
+    const QUIZ_STORAGE_KEY = "scents_hanoi_quiz_state_v2";
 
     // Danh sách 12 ký ức Hà Nội (mở trực tiếp trên ứng dụng cá nhân của khách)
     const HANOI_TRACKS = [
@@ -870,7 +868,7 @@
       }
     ];
 
-    // 4 thẻ Secret Heritage kèm Ghi chú Văn hóa - Lịch sử tự biên soạn (không sao chép lời bài hát có bản quyền)
+    // 4 thẻ Secret Heritage kèm Ghi chú Văn hóa - Lịch sử tự biên soạn
     const SECRET_TRACKS = [
       {
         title: "Đất nước trọn niềm vui",
@@ -922,8 +920,112 @@
       }
     ];
 
-    // Bộ 6 câu đố văn hóa Hà Nội & Cà phê Phin (3 ngôn ngữ)
+    // Bộ 12 câu đố vui về Cà phê Hà Nội & Văn hóa phố cổ (mỗi lượt bốc ngẫu nhiên 4 câu)
     const QUIZ_BANK = [
+      {
+        q: {
+          vi: "Món 'Cà phê Trứng' huyền thoại ra đời tại Hà Nội năm 1946 có lớp kem béo mịn được đánh bông từ nguyên liệu đặc biệt nào?",
+          en: "Hanoi’s legendary Egg Coffee (born in 1946) gets its rich, velvety foam from whisking condensed milk with what key ingredient?",
+          zh: "誕生於 1946 年的河內傳奇「蛋咖啡」，那層綿密香濃的奶泡是用煉乳搭配哪種關鍵食材打發而成的？"
+        },
+        options: {
+          vi: ["Kem dừa tươi", "Lòng đỏ trứng gà", "Phô mai muối", "Sữa đậu nành"],
+          en: ["Coconut cream", "Chicken egg yolk", "Salted cheese", "Soy milk"],
+          zh: ["新鮮椰漿", "雞蛋黃", "海鹽起司", "豆漿"]
+        },
+        answer: 1
+      },
+      {
+        q: {
+          vi: "Khi vào quán cà phê phố cổ Hà Nội, nếu muốn gọi một ly cà phê phin pha sữa đặc có đá, người Hà Nội thường gọi ngắn gọn là gì?",
+          en: "At a classic Hanoi café, what short local name do Hanoians use to order iced phin coffee with sweetened condensed milk?",
+          zh: "在河內老城區的傳統咖啡館，想點一杯加煉乳與冰塊的滴漏咖啡時，當地人通常會怎麼簡稱？"
+        },
+        options: {
+          vi: ["Nâu đá", "Trà đá", "Đen nóng", "Cốt dừa"],
+          en: ["Nâu đá (Iced Brown)", "Trà đá (Iced Tea)", "Đen nóng (Hot Black)", "Cốt dừa (Coconut)"],
+          zh: ["Nâu đá（冰褐／冰奶咖）", "Trà đá（冰茶）", "Đen nóng（熱黑咖啡）", "Cốt dừa（椰奶）"]
+        },
+        answer: 0
+      },
+      {
+        q: {
+          vi: "Một nét thú vị ở văn hóa 'cà phê vỉa hè' phố cổ Hà Nội là khách ngồi trên một chiếc ghế thấp và thường dùng chiếc ghế thấp thứ hai để làm gì?",
+          en: "In Hanoi’s iconic sidewalk café culture, guests sit on one tiny stool—and what do they usually use a second tiny stool for?",
+          zh: "在河內極具特色的街頭路邊咖啡文化中，客人坐在一張矮凳上，通常還會拿另一張矮凳來做什麼？"
+        },
+        options: {
+          vi: ["Gác chân cho đỡ mỏi", "Làm chiếc bàn nhỏ đặt cốc cà phê", "Che nắng buổi sáng", "Đựng ô dù"],
+          en: ["As a footrest", "As a mini table for their coffee cup", "As a sunshade", "To hold umbrellas"],
+          zh: ["當作腳踏墊", "當作放咖啡杯的小桌子", "拿來遮陽", "用來放雨傘"]
+        },
+        answer: 1
+      },
+      {
+        q: {
+          vi: "Người sành cà phê Hà Nội xưa thường nhắc câu 'Nhân – Nhĩ – Dĩ – ...' để gọi 4 quán cà phê lâu đời nổi tiếng nhất. Cái tên còn thiếu là gì?",
+          en: "Classic Hanoi coffee lovers remember the historic quartet of heritage cafés as 'Nhân – Nhĩ – Dĩ – ...'. Which famous name completes it?",
+          zh: "老河內咖啡迷口中流傳著四大老字號咖啡館「Nhân – Nhĩ – Dĩ – ...」，缺漏的最後一個經典店名是？"
+        },
+        options: {
+          vi: ["Giảng", "Hoàn Kiếm", "Tây Hồ", "Thăng Long"],
+          en: ["Giảng", "Hoàn Kiếm", "Tây Hồ", "Thăng Long"],
+          zh: ["Giảng（講咖啡）", "Hoàn Kiếm（還劍）", "Tây Hồ（西湖）", "Thăng Long（昇龍）"]
+        },
+        answer: 0
+      },
+      {
+        q: {
+          vi: "Quán cà phê lâu đời nào trên phố Nguyễn Hữu Huân (Hà Nội) nổi tiếng như một 'phòng tranh thu nhỏ' vì xưa kia nhiều họa sĩ thường tặng tranh đổi cà phê?",
+          en: "Which historic café on Nguyen Huu Huan Street in Hanoi is famed as a 'mini art gallery' where renowned painters once traded paintings for coffee?",
+          zh: "河內阮友勳街（Nguyễn Hữu Huân）上哪間老字號咖啡館被譽為「迷你美術館」，過去許多名畫家曾以畫作換咖啡？"
+        },
+        options: {
+          vi: ["Cà phê Lâm", "Cà phê Long Biên", "Cà phê Đồng Xuân", "Cà phê Tây Hồ"],
+          en: ["Cafe Lâm", "Cafe Long Biên", "Cafe Đồng Xuân", "Cafe Tây Hồ"],
+          zh: ["Cafe Lâm（林咖啡）", "Cafe Long Biên（龍編）", "Cafe Đồng Xuân（同春）", "Cafe Tây Hồ（西湖）"]
+        },
+        answer: 0
+      },
+      {
+        q: {
+          vi: "Khi gọi một ly cà phê phin tại quán truyền thống Hà Nội, thức uống nào thường được phục vụ kèm theo để tráng miệng và cân bằng vị đắng đậm?",
+          en: "When you order a traditional phin coffee in Hanoi, what complimentary drink is almost always served alongside to cleanse the palate?",
+          zh: "在河內傳統咖啡館點一杯滴漏咖啡時，店家幾乎總會附上一杯什麼免費飲品來清爽解膩、平衡濃郁苦韻？"
+        },
+        options: {
+          vi: ["Một cốc nước chanh muối", "Một cốc trà đá (trà mạn)", "Một ly nước dừa tươi", "Một cốc sữa nóng"],
+          en: ["Salted lemonade", "A small glass of iced green tea (Trà đá)", "Fresh coconut water", "Warm milk"],
+          zh: ["鹹檸檬水", "一小杯冰綠茶（Trà đá）", "新鮮椰子水", "熱牛奶"]
+        },
+        answer: 1
+      },
+      {
+        q: {
+          vi: "Giống hạt cà phê nào tạo nên vị đậm đà đặc trưng của cà phê phin truyền thống Việt Nam?",
+          en: "Which coffee bean variety gives traditional Vietnamese phin coffee its bold, rich flavor?",
+          zh: "哪種咖啡豆賦予傳統越南滴漏咖啡（Phin）濃郁醇厚的經典風味？"
+        },
+        options: {
+          vi: ["Robusta", "Trà xanh Matcha", "Cacao nguyên chất", "Hạt đại mạch"],
+          en: ["Robusta", "Matcha green tea", "Pure cacao", "Roasted barley"],
+          zh: ["羅布斯塔豆（Robusta）", "抹茶葉", "純可可豆", "烘焙大麥"]
+        },
+        answer: 0
+      },
+      {
+        q: {
+          vi: "Điều gì tạo nên nhịp điệu 'từng giọt chậm rãi' đặc trưng của chiếc phin cà phê Việt Nam?",
+          en: "What creates the signature slow-dripping ritual of a traditional Vietnamese phin filter?",
+          zh: "傳統越南滴漏壺（Phin）標誌性的「緩慢滴落」儀式來自哪種萃取方式？"
+        },
+        options: {
+          vi: ["Ép áp suất hơi nước cao", "Nhỏ giọt tự nhiên nhờ trọng lực", "Đun sôi trực tiếp trong ấm", "Lắc lạnh cùng đá"],
+          en: ["High-pressure steam", "Slow gravity drip", "Boiling in a kettle", "Cold-shaken foam"],
+          zh: ["高壓蒸氣萃取", "自然重力緩慢滴濾", "壺中直接沸煮", "冰塊搖盪起泡"]
+        },
+        answer: 1
+      },
       {
         q: {
           vi: "Hà Nội xưa nổi tiếng gắn liền với bao nhiêu cửa ô lịch sử?",
@@ -965,19 +1067,6 @@
       },
       {
         q: {
-          vi: "Giống hạt cà phê nào tạo nên vị đậm đà đặc trưng của cà phê phin truyền thống Việt Nam?",
-          en: "Which coffee bean variety gives traditional Vietnamese phin coffee its bold, rich flavor?",
-          zh: "哪種咖啡豆賦予傳統越南滴漏咖啡（Phin）濃郁醇厚的經典風味？"
-        },
-        options: {
-          vi: ["Robusta", "Trà xanh Matcha", "Cacao nguyên chất", "Hạt đại mạch"],
-          en: ["Robusta", "Matcha green tea", "Pure cacao", "Roasted barley"],
-          zh: ["羅布斯塔豆（Robusta）", "抹茶葉", "純可可豆", "烘焙大麥"]
-        },
-        answer: 0
-      },
-      {
-        q: {
           vi: "Cây cầu gỗ sơn màu đỏ son nổi tiếng bắc qua Hồ Hoàn Kiếm dẫn vào đền Ngọc Sơn tên là gì?",
           en: "What is the name of the iconic red wooden bridge leading to Ngoc Son Temple on Hoan Kiem Lake?",
           zh: "橫跨還劍湖、通往玉山祠的著名紅色木橋叫什麼名字？"
@@ -986,19 +1075,6 @@
           vi: ["Cầu Rồng", "Cầu Thê Húc", "Cầu Tràng Tiền", "Cầu Ánh Sao"],
           en: ["Dragon Bridge", "The Huc Bridge", "Trang Tien Bridge", "Starlight Bridge"],
           zh: ["龍橋", "棲旭橋（Thê Húc）", "長錢橋", "星光橋"]
-        },
-        answer: 1
-      },
-      {
-        q: {
-          vi: "Điều gì tạo nên nhịp điệu 'từng giọt chậm rãi' đặc trưng của chiếc phin cà phê Việt Nam?",
-          en: "What creates the signature slow-dripping ritual of a traditional Vietnamese phin filter?",
-          zh: "傳統越南滴漏壺（Phin）標誌性的「緩慢滴落」儀式來自哪種萃取方式？"
-        },
-        options: {
-          vi: ["Ép áp suất hơi nước cao", "Nhỏ giọt tự nhiên nhờ trọng lực", "Đun sôi trực tiếp trong ấm", "Lắc lạnh cùng đá"],
-          en: ["High-pressure steam", "Slow gravity drip", "Boiling in a kettle", "Cold-shaken foam"],
-          zh: ["高壓蒸氣萃取", "自然重力緩慢滴濾", "壺中直接沸煮", "冰塊搖盪起泡"]
         },
         answer: 1
       }
@@ -1026,23 +1102,21 @@
         playlistBtn: "♫ Mở trọn Playlist Chương 1 trên YouTube (10 bài)",
         drawerSummary: "Xem danh sách 12 ký ức Hà Nội",
         groupHanoi: "Chương 1: Ký ức Hà Nội (12 bài)",
-        // Secret Cultural Challenge
         vaultLockedBadge: "🔒 Thử Thách Ký Ức Di Sản",
-        vaultLockedTitle: "Giải mã 2 câu đố để mở khóa Secret Heritage",
-        vaultLockedDesc: "Trả lời đúng 2 câu hỏi nhỏ về Hà Nội & văn hóa cà phê phin để mở khóa thẻ Di sản Đặc biệt (hoàn toàn miễn phí).",
+        vaultLockedTitle: "Giải mã 4 câu đố để mở khóa Secret Heritage",
+        vaultLockedDesc: "Trả lời đúng 4 câu đố vui về cà phê & văn hóa Hà Nội để mở khóa thẻ Di sản Đặc biệt (hoàn toàn miễn phí).",
         attemptsLeft: (rem, max) => `Lượt thử miễn phí hôm nay: ${rem}/${max}`,
         startQuizBtn: "✦ Bắt đầu giải đố mở khóa",
         retryQuizBtn: "↻ Thử lại (lượt cuối hôm nay)",
         quizStep: (cur, total) => `Câu hỏi ${cur} / ${total}`,
         wrongFeedback: (rem) => rem > 0
-          ? `Chưa chính xác rồi! Bạn còn ${rem} lượt thử miễn phí hôm nay — thử câu đố mới nhé.`
+          ? `Chưa chính xác rồi! Bạn còn ${rem} lượt thử miễn phí hôm nay — thử bộ 4 câu đố mới nhé.`
           : "Chưa chính xác! Bạn đã dùng hết 2 lượt thử miễn phí hôm nay.",
         cooldownBadge: "⏳ Hẹn gặp lại ngày mai",
         cooldownTitle: "Lượt giải đố hôm nay đã tạm khép lại",
         cooldownLabel: "Lượt thử miễn phí mới sẽ tự động mở lại sau:",
         cooldownNote: "Hoàn toàn miễn phí và không cần mua thêm sản phẩm. Trong lúc chờ, bạn vẫn có thể nghe trọn 12 ký ức Hà Nội và Playlist YouTube bên dưới nhé!",
         unlockedBadge: "★ Secret Heritage Unlocked ★",
-        unlockedIntro: "Chúc mừng bạn đã giải mã thành công thử thách văn hóa!",
         noteLabel: "Ghi chú Văn hóa & Lịch sử",
         nextSecretBtn: "↻ Khám phá thẻ Di sản khác",
         legalNote: "Tuyên bố minh bạch: Đây là thẻ trải nghiệm văn hóa miễn phí (không yêu cầu mua thêm hàng, không phải chương trình quay thưởng may rủi). Scents of Nostalgia không lưu trữ hay phát lại âm thanh của bên thứ ba; mọi liên kết đều mở trực tiếp trên ứng dụng YouTube / TikTok cá nhân của bạn và bản quyền thuộc về các tác giả/chủ sở hữu gốc."
@@ -1064,21 +1138,20 @@
         drawerSummary: "Browse all 12 Hanoi audio memories",
         groupHanoi: "Chapter 1: Memories of Hanoi (12 tracks)",
         vaultLockedBadge: "🔒 Secret Heritage Challenge",
-        vaultLockedTitle: "Answer 2 Cultural Riddles to Unlock",
-        vaultLockedDesc: "Solve 2 short trivia questions about Hanoi & Vietnamese phin coffee to unlock our Secret Heritage Card (100% free).",
+        vaultLockedTitle: "Answer 4 Hanoi Coffee Riddles to Unlock",
+        vaultLockedDesc: "Solve 4 fun trivia questions about Hanoi’s coffee culture & heritage to unlock our Secret Heritage Card (100% free).",
         attemptsLeft: (rem, max) => `Free attempts today: ${rem}/${max}`,
         startQuizBtn: "✦ Start Cultural Challenge",
         retryQuizBtn: "↻ Try Again (last free attempt today)",
         quizStep: (cur, total) => `Question ${cur} of ${total}`,
         wrongFeedback: (rem) => rem > 0
-          ? `Not quite! You have ${rem} free attempt left today—try a fresh set of riddles.`
+          ? `Not quite! You have ${rem} free attempt left today—try a fresh set of 4 riddles.`
           : "Not quite! You’ve used your 2 free attempts for today.",
         cooldownBadge: "⏳ Daily Cooldown Active",
         cooldownTitle: "Today’s Challenge Is Resting",
         cooldownLabel: "Your next 2 free attempts unlock automatically in:",
         cooldownNote: "No purchase required. Meanwhile, feel free to explore all 12 Hanoi memories and the full YouTube playlist below!",
         unlockedBadge: "★ Secret Heritage Unlocked ★",
-        unlockedIntro: "Well done! You’ve solved today’s Hanoi cultural challenge.",
         noteLabel: "Cultural & Historical Note",
         nextSecretBtn: "↻ View Another Heritage Card",
         legalNote: "Disclaimer: This is a free interactive cultural experience (no purchase required, no monetary prizes or lottery). Scents of Nostalgia does not host, stream, or claim ownership of third-party media; all links open directly in your personal YouTube/TikTok app and all rights remain with their respective copyright holders."
@@ -1100,21 +1173,20 @@
         drawerSummary: "瀏覽全部 12 首河內聲音記憶",
         groupHanoi: "第一章：河內記憶（12 首）",
         vaultLockedBadge: "🔒 文化解謎挑戰",
-        vaultLockedTitle: "答對 2 題文化謎題解鎖隱藏版",
-        vaultLockedDesc: "回答 2 道關於河內與越南滴漏咖啡的趣味問題，即可免費解鎖隱藏版歷史記憶卡。",
+        vaultLockedTitle: "答對 4 題河內咖啡謎題解鎖隱藏版",
+        vaultLockedDesc: "回答 4 道關於河內咖啡文化與老城記憶的趣味問題，即可免費解鎖隱藏版歷史記憶卡。",
         attemptsLeft: (rem, max) => `今日免費挑戰次數：${rem}/${max}`,
         startQuizBtn: "✦ 開始解謎挑戰",
         retryQuizBtn: "↻ 再試一次（今日最後一次免費機會）",
         quizStep: (cur, total) => `第 ${cur} / ${total} 題`,
         wrongFeedback: (rem) => rem > 0
-          ? `差一點點！您今天還有 ${rem} 次免費挑戰機會，換一組新題目試試吧。`
+          ? `差一點點！您今天還有 ${rem} 次免費挑戰機會，換一組 4 題新謎題試試吧。`
           : "答錯了！您今天的 2 次免費挑戰機會已使用完畢。",
         cooldownBadge: "⏳ 明日再來挑戰",
         cooldownTitle: "今日解謎次數已達上限",
         cooldownLabel: "距離下次免費挑戰重置還有：",
         cooldownNote: "完全免費，無需額外消費。等待期間，您仍可自由瀏覽下方 12 首河內記憶與完整歌單！",
         unlockedBadge: "★ 隱藏版歷史樂章已解鎖 ★",
-        unlockedIntro: "恭喜您成功完成河內文化解謎挑戰！",
         noteLabel: "文化與歷史導讀",
         nextSecretBtn: "↻ 探索另一首歷史樂章",
         legalNote: "免責聲明：本頁為免費互動文化導覽體驗（無需消費、無抽獎或獎金機制）。Scents of Nostalgia 不託管亦不擁有任何第三方影音內容；所有連結皆直接跳轉至您個人的 YouTube／TikTok 應用程式播放，版權歸原創作者與權利人所有。"
@@ -1144,7 +1216,6 @@
     let currentLang = "vi";
     let currentTrack = null;
 
-    // Trạng thái phiên giải đố hiện tại
     let quizActive = false;
     let quizQuestionIndices = [];
     let quizStep = 0;
@@ -1248,13 +1319,11 @@
       if (selectedOptionIndex === questionObj.answer) {
         quizStep += 1;
         if (quizStep >= quizQuestionIndices.length) {
-          // Hoàn thành 2/2 câu hỏi -> Mở khóa Secret Heritage!
           quizActive = false;
           dailyState.unlockedIndex = Math.floor(secureRandom() * SECRET_TRACKS.length);
           saveDailyState(dailyState);
         }
       } else {
-        // Trả lời sai -> Trừ 1 lượt miễn phí trong ngày
         quizActive = false;
         dailyState.attemptsUsed += 1;
         saveDailyState(dailyState);
@@ -1286,7 +1355,6 @@
       const t = UI_TEXT[currentLang];
       secretVault.innerHTML = "";
 
-      // TRẠNG THÁI 1: Đã mở khóa Secret Heritage
       if (dailyState.unlockedIndex !== null && SECRET_TRACKS[dailyState.unlockedIndex]) {
         secretVault.classList.add("unlocked");
         const secret = SECRET_TRACKS[dailyState.unlockedIndex];
@@ -1342,7 +1410,6 @@
       secretVault.classList.remove("unlocked");
       const remaining = Math.max(0, MAX_DAILY_ATTEMPTS - dailyState.attemptsUsed);
 
-      // TRẠNG THÁI 2: Hết 2 lượt miễn phí hôm nay -> Đếm ngược đến 00:00 ngày mai
       if (remaining === 0 && !quizActive) {
         const badge = document.createElement("div");
         badge.className = "vault-badge";
@@ -1393,7 +1460,6 @@
         return;
       }
 
-      // TRẠNG THÁI 3: Đang trả lời câu đố
       if (quizActive) {
         const qObj = QUIZ_BANK[quizQuestionIndices[quizStep]];
 
@@ -1428,7 +1494,6 @@
         return;
       }
 
-      // TRẠNG THÁI 4: Màn hình mời bắt đầu giải đố
       const badge = document.createElement("div");
       badge.className = "vault-badge";
       badge.textContent = t.vaultLockedBadge;
@@ -1546,7 +1611,6 @@
       renderTracklist();
     }
 
-    // Tự động dùng ảnh hanoi.jpg nếu bạn tải lên cùng thư mục GitHub
     const photoProbe = new Image();
     photoProbe.onload = () => {
       const frame = document.getElementById("visualFrame");
@@ -1561,7 +1625,6 @@
       btn.addEventListener("click", () => renderLanguage(btn.dataset.lang));
     });
 
-    // Hỗ trợ tham số URL cho thuyết trình & kiểm thử (?reset=1, ?secret=1, ?lang=en/zh)
     const params = new URLSearchParams(window.location.search);
     if (params.get("reset") === "1") {
       localStorage.removeItem(QUIZ_STORAGE_KEY);
