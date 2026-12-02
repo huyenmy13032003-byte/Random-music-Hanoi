@@ -3,198 +3,508 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Random Music - Chapter 1 Hanoi</title>
+  <title>Scents of Nostalgia (Mùi Nhớ) — Chapter 1: Hanoi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+TC:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --heritage-red: #9E1B1E;
+      --heritage-red-dark: #631012;
+      --coffee-brown: #3B140E;
+      --coffee-muted: #6E473B;
+      --forest-green: #3B4E2B;
+      --sunshine-yellow: #EF9F0C;
+      --cream: #FBF0D9;
+      --cream-card: #FFF9EC;
+      --cream-soft: #F3E2BE;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
       margin: 0;
-      background: linear-gradient(135deg, #121212, #1e1e2f);
-      color: #ffffff;
-      text-align: center;
-      padding: 20px;
-      box-sizing: border-box;
+      padding: 22px 16px;
+      color: var(--coffee-brown);
+      background:
+        radial-gradient(circle at top left, rgba(239, 159, 12, 0.14), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(59, 78, 43, 0.12), transparent 45%),
+        var(--cream);
     }
+
+    /* Thẻ Memory Card chuẩn phong cách "Olfactory Museum" */
     .card {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 28px 22px;
-      border-radius: 20px;
+      position: relative;
       width: 100%;
-      max-width: 370px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-      transition: all 0.3s ease;
+      max-width: 390px;
+      padding: 28px 24px 24px;
+      border-radius: 22px;
+      background: var(--cream-card);
+      border: 1.5px solid rgba(59, 20, 14, 0.22);
+      box-shadow:
+        0 18px 40px rgba(59, 20, 14, 0.12),
+        inset 0 0 0 6px var(--cream-card),
+        inset 0 0 0 7px rgba(59, 20, 14, 0.12);
+      text-align: center;
+      transition: all 0.35s ease;
     }
+
+    /* Phiên bản Đỏ Di Sản khi quay trúng bài Secret (Nhạc Đỏ) */
     .card.secret-card {
-      background: linear-gradient(145deg, rgba(120, 18, 18, 0.88), rgba(40, 12, 12, 0.94));
-      border: 1.5px solid #f5c542;
-      box-shadow: 0 0 28px rgba(245, 197, 66, 0.28);
+      background: linear-gradient(155deg, var(--heritage-red) 0%, var(--heritage-red-dark) 100%);
+      color: var(--cream);
+      border: 1.5px solid var(--sunshine-yellow);
+      box-shadow:
+        0 20px 44px rgba(158, 27, 30, 0.35),
+        inset 0 0 0 6px rgba(99, 16, 18, 0.35),
+        inset 0 0 0 7px rgba(239, 159, 12, 0.45);
     }
-    h2 {
-      margin: 0 0 8px;
-      font-size: 20px;
+
+    .museum-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--forest-green);
+      margin-bottom: 14px;
     }
-    p {
-      margin: 0 0 18px;
+
+    .secret-card .museum-tag {
+      color: var(--sunshine-yellow);
+    }
+
+    /* Logo Phin chữ S */
+    .brand-logo {
+      width: 66px;
+      height: 76px;
+      margin: 0 auto 8px;
+      display: block;
+      color: var(--coffee-brown);
+    }
+
+    .secret-card .brand-logo {
+      color: var(--cream);
+    }
+
+    .brand-logo .steam-path {
+      transform-origin: center bottom;
+      transition: opacity 0.3s ease;
+    }
+
+    .card.is-playing .brand-logo .steam-path {
+      animation: steamFloat 2.4s ease-in-out infinite;
+    }
+
+    .card.is-playing .brand-logo .drop-main {
+      fill: var(--sunshine-yellow);
+      animation: dropPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes steamFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.85; }
+      50% { transform: translateY(-2.5px); opacity: 1; }
+    }
+
+    @keyframes dropPulse {
+      0%, 100% { opacity: 1; transform: translateY(0); }
+      50% { opacity: 0.7; transform: translateY(1.5px); }
+    }
+
+    .brand-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 0.3px;
+      color: var(--coffee-brown);
+    }
+
+    .secret-card .brand-title {
+      color: var(--cream);
+    }
+
+    .brand-sub {
+      margin: 4px 0 14px;
+      font-size: 12.5px;
+      color: var(--coffee-muted);
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub .zh-name {
+      font-family: "Noto Serif TC", serif;
+    }
+
+    .secret-card .brand-sub {
+      color: rgba(251, 240, 217, 0.85);
+    }
+
+    /* Nhãn Chương 1: Hà Nội */
+    .chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--forest-green);
+      color: var(--cream);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .secret-card .chapter-pill {
+      background: rgba(239, 159, 12, 0.2);
+      border: 1px solid var(--sunshine-yellow);
+      color: var(--sunshine-yellow);
+    }
+
+    .chapter-theme {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
       font-size: 14px;
-      color: #bbbbbb;
+      color: var(--coffee-muted);
+      margin: 0 0 16px;
+      line-height: 1.45;
     }
+
+    .secret-card .chapter-theme {
+      color: rgba(251, 240, 217, 0.9);
+    }
+
+    .divider {
+      height: 1px;
+      width: 68%;
+      margin: 0 auto 16px;
+      background: linear-gradient(90deg, transparent, rgba(59, 20, 14, 0.25), transparent);
+    }
+
+    .secret-card .divider {
+      background: linear-gradient(90deg, transparent, rgba(239, 159, 12, 0.55), transparent);
+    }
+
+    #status {
+      margin: 0 0 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--coffee-muted);
+    }
+
+    .secret-card #status {
+      color: #FFE4A8;
+    }
+
+    /* Khung chúc mừng bản Secret (5%) */
     #secret-banner {
       display: none;
       margin: 0 0 20px;
-      padding: 14px 16px;
+      padding: 15px 16px;
       border-radius: 14px;
-      background: rgba(245, 197, 66, 0.12);
-      border: 1px solid rgba(245, 197, 66, 0.45);
+      background: rgba(59, 20, 14, 0.42);
+      border: 1px solid rgba(239, 159, 12, 0.6);
       text-align: left;
-      font-size: 13px;
+      font-size: 12.5px;
       line-height: 1.55;
-      color: #fff4d2;
+      color: var(--cream);
     }
+
     #secret-banner .secret-badge {
       display: inline-block;
       margin-bottom: 8px;
       padding: 3px 10px;
       border-radius: 999px;
-      background: #f5c542;
-      color: #3a0c0c;
+      background: var(--sunshine-yellow);
+      color: var(--coffee-brown);
       font-weight: 700;
-      font-size: 11px;
-      letter-spacing: 0.6px;
+      font-size: 10.5px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
     }
+
     #secret-banner p {
       margin: 0 0 8px;
       font-size: 12.5px;
-      color: #fff4d2;
+      color: var(--cream);
     }
+
     #secret-banner p:last-child {
       margin-bottom: 0;
     }
-    /* Khung tên bài hát và lời sub tiếng Anh cho bài Secret */
+
     #secret-track-box {
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px dashed rgba(245, 197, 66, 0.45);
+      border-top: 1px dashed rgba(239, 159, 12, 0.5);
     }
+
     #secret-title {
-      font-size: 15px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 16px;
       font-weight: 700;
-      color: #ffd86b;
+      color: #FFD97D;
       margin: 0 0 2px;
     }
+
     #secret-en-title {
       font-size: 12.5px;
       font-style: italic;
-      color: #f5dfa0;
+      color: rgba(251, 240, 217, 0.88);
       margin: 0 0 10px;
     }
+
     #secret-sub-label {
-      font-size: 11px;
-      letter-spacing: 0.5px;
+      font-size: 10.5px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: #f5c542;
-      margin: 0 0 4px;
+      color: var(--sunshine-yellow);
+      margin: 0 0 5px;
       font-weight: 600;
     }
+
     #secret-sub {
       font-size: 12.5px;
-      line-height: 1.6;
-      color: #ffffff;
+      line-height: 1.65;
+      color: #FFFFFF;
       white-space: pre-line;
       margin: 0;
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(0, 0, 0, 0.25);
       padding: 10px 12px;
       border-radius: 10px;
     }
+
+    /* Nút phát nhạc kiểu giọt phin vàng nắng */
+    .play-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
     .btn-play {
-      width: 80px;
-      height: 80px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
-      border: none;
-      background: #1db954;
-      color: white;
-      font-size: 32px;
+      border: 3px solid var(--sunshine-yellow);
+      background: var(--coffee-brown);
+      color: var(--cream);
+      font-size: 30px;
       cursor: pointer;
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      transition: transform 0.15s ease, background 0.2s;
+      box-shadow: 0 10px 24px rgba(59, 20, 14, 0.24);
+      transition: transform 0.16s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
-    .secret-card .btn-play {
-      background: #d9a426;
-      color: #2b0909;
+
+    .btn-play:hover:not(:disabled) {
+      transform: scale(1.04);
+      box-shadow: 0 12px 28px rgba(239, 159, 12, 0.35);
     }
-    .btn-play:active {
-      transform: scale(0.94);
+
+    .btn-play:active:not(:disabled) {
+      transform: scale(0.95);
     }
+
     .btn-play:disabled {
-      background: #555;
-      color: #fff;
+      background: #A9988C;
+      border-color: #C7B9AE;
+      color: #FFFFFF;
       cursor: wait;
+      box-shadow: none;
     }
+
+    .card.is-playing .btn-play {
+      background: var(--sunshine-yellow);
+      border-color: var(--coffee-brown);
+      color: var(--coffee-brown);
+      box-shadow: 0 0 0 8px rgba(239, 159, 12, 0.22);
+    }
+
+    .secret-card .btn-play {
+      background: var(--sunshine-yellow);
+      border-color: var(--cream);
+      color: var(--coffee-brown);
+    }
+
+    .secret-card.is-playing .btn-play {
+      box-shadow: 0 0 0 10px rgba(239, 159, 12, 0.28);
+    }
+
+    /* Sóng âm thanh tối giản khi đang phát */
+    .wave-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      height: 18px;
+      opacity: 0.35;
+      transition: opacity 0.3s ease;
+    }
+
+    .card.is-playing .wave-bars {
+      opacity: 1;
+    }
+
+    .wave-bars span {
+      width: 3.5px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--forest-green);
+    }
+
+    .secret-card .wave-bars span {
+      background: var(--sunshine-yellow);
+    }
+
+    .card.is-playing .wave-bars span {
+      background: var(--sunshine-yellow);
+      animation: waveDance 1s ease-in-out infinite;
+    }
+
+    .card.is-playing .wave-bars span:nth-child(2) { animation-delay: 0.15s; }
+    .card.is-playing .wave-bars span:nth-child(3) { animation-delay: 0.3s; }
+    .card.is-playing .wave-bars span:nth-child(4) { animation-delay: 0.45s; }
+    .card.is-playing .wave-bars span:nth-child(5) { animation-delay: 0.2s; }
+
+    @keyframes waveDance {
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
+    }
+
+    /* Khung video TikTok */
     #tiktok-box {
       display: none;
       margin: 0 0 16px;
     }
+
     #tiktok-frame {
       display: none;
       width: 100%;
       height: 460px;
-      border: none;
+      border: 2px solid rgba(59, 20, 14, 0.2);
       border-radius: 14px;
       background: #000;
     }
+
     .btn-tiktok {
       display: inline-block;
-      padding: 14px 24px;
+      padding: 13px 24px;
       border-radius: 999px;
-      background: #fe2c55;
-      color: #ffffff;
+      background: var(--heritage-red);
+      color: var(--cream);
       text-decoration: none;
       font-weight: 600;
-      font-size: 15px;
-      box-shadow: 0 6px 18px rgba(254, 44, 85, 0.35);
-    }
-    .btn-next {
-      margin-top: 18px;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 999px;
       font-size: 14px;
-      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(158, 27, 30, 0.28);
     }
+
+    /* Nút đổi bài */
+    .btn-next {
+      margin-top: 14px;
+      background: transparent;
+      border: 1.5px solid var(--forest-green);
+      color: var(--forest-green);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-next:hover {
+      background: var(--forest-green);
+      color: var(--cream);
+    }
+
+    .secret-card .btn-next {
+      border-color: rgba(251, 240, 217, 0.65);
+      color: var(--cream);
+    }
+
+    .secret-card .btn-next:hover {
+      background: var(--cream);
+      color: var(--heritage-red-dark);
+    }
+
     .reroll-info {
       margin-top: 8px;
       margin-bottom: 0;
-      font-size: 12px;
-      color: #999999;
+      font-size: 11.5px;
+      color: var(--coffee-muted);
     }
+
+    .secret-card .reroll-info {
+      color: rgba(251, 240, 217, 0.78);
+    }
+
+    /* Thông báo hết lượt mời mua thêm cà phê */
     #coffee-notice {
       display: none;
-      margin-top: 18px;
-      padding: 16px;
+      margin-top: 16px;
+      padding: 15px 16px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px dashed rgba(255, 255, 255, 0.25);
+      background: var(--cream-soft);
+      border: 1px dashed rgba(59, 20, 14, 0.35);
       text-align: left;
-      font-size: 13px;
-      line-height: 1.55;
-      color: #e6d5c3;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--coffee-brown);
     }
+
+    .secret-card #coffee-notice {
+      background: rgba(59, 20, 14, 0.38);
+      border-color: rgba(239, 159, 12, 0.5);
+      color: var(--cream);
+    }
+
     #coffee-notice p {
-      margin: 0 0 10px;
-      font-size: 13px;
-      color: #e6d5c3;
+      margin: 0 0 9px;
+      font-size: 12.5px;
+      color: inherit;
     }
+
     #coffee-notice p:last-child {
       margin-bottom: 0;
     }
+
+    /* Slogan cuối thẻ */
+    .slogan-footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(59, 20, 14, 0.12);
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--coffee-muted);
+    }
+
+    .slogan-footer span {
+      display: block;
+      font-family: "Be Vietnam Pro", sans-serif;
+      font-style: normal;
+      font-size: 11px;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+
+    .secret-card .slogan-footer {
+      border-top-color: rgba(251, 240, 217, 0.22);
+      color: rgba(251, 240, 217, 0.9);
+    }
+
     #yt-hidden {
       position: fixed;
       top: 0;
@@ -206,12 +516,42 @@
 </head>
 <body>
   <div id="musicCard" class="card">
-    <h2>Chapter 1 Hanoi</h2>
-    <p id="status">Đang tải giai điệu ngẫu nhiên...</p>
+    <div class="museum-tag">Olfactory Museum • Memory Card</div>
+
+    <!-- Logo Phin Cà Phê chữ S (Scents of Nostalgia) -->
+    <svg class="brand-logo" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Scents of Nostalgia Logo">
+      <!-- Làn hương ký ức -->
+      <path class="steam-path" d="M58 46C51 35 64 25 56 12C64 20 69 30 62 43" fill="currentColor"/>
+      <path class="steam-path" d="M47 46C42 38 48 31 45 22C50 28 53 36 50 45" fill="currentColor" opacity="0.88"/>
+      <!-- Nắp phin -->
+      <path d="M35 55C35 48 45 45 60 45C75 45 85 48 85 55H35Z" fill="currentColor"/>
+      <rect x="31" y="54" width="58" height="6" rx="3" fill="currentColor"/>
+      <!-- Thân phin & Quai cầm -->
+      <path d="M39 60V96H81V60" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M81 67H89C94 67 97 71 97 76C97 82 93 88 81 90" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Dải chữ S bên trong thân phin -->
+      <path d="M68 60C55 62 47 68 55 75C64 81 73 86 64 96H51C62 88 57 83 48 77C39 71 45 61 60 60H68Z" fill="currentColor"/>
+      <!-- Đĩa đáy phin -->
+      <path d="M26 101C45 94 75 94 94 101" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <!-- Các giọt phin ký ức -->
+      <path d="M42 103C42 111 51 114 60 114C69 114 78 111 78 103" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M47 112C47 115 45 117 45 119.5C45 121 46 122 47.2 122C48.4 122 49.4 121 49.4 119.5C49.4 117 47.4 115 47 112Z" fill="currentColor"/>
+      <path d="M73 112C73 115 71 117 71 119.5C71 121 72 122 73.2 122C74.4 122 75.4 121 75.4 119.5C75.4 117 73.4 115 73 112Z" fill="currentColor"/>
+      <path class="drop-main" d="M60 114C60 119 56.5 123 56.5 127C56.5 129.3 58.1 131 60 131C61.9 131 63.5 129.3 63.5 127C63.5 123 60 119 60 114Z" fill="currentColor"/>
+    </svg>
+
+    <h1 class="brand-title">Scents of Nostalgia</h1>
+    <p class="brand-sub">Mùi Nhớ • <span class="zh-name">鄉愁氣味</span></p>
+
+    <div class="chapter-pill">Chapter 01 • Hanoi</div>
+    <p class="chapter-theme">“Mùi Cà Phê Trong Sương Sớm Phố Cổ”</p>
+    <div class="divider"></div>
+
+    <p id="status">Đang đánh thức giai điệu ký ức...</p>
 
     <!-- Khung chúc mừng + tên bài + lời sub tiếng Anh khi trúng Secret (5%) -->
     <div id="secret-banner">
-      <span class="secret-badge">★ Secret Unlocked ★</span>
+      <span class="secret-badge">★ Secret Heritage Unlocked ★</span>
       <p><strong>🇻🇳</strong> Chúc mừng bạn đã trúng bản Bí mật (Secret): <strong>Nhạc Cách mạng Việt Nam</strong> — Âm vang một thời.</p>
       <p><strong>🇬🇧</strong> Congratulations! You've unlocked the Secret Track: <strong>Vietnamese Revolutionary Music</strong> — Timeless Echoes.</p>
       <p><strong>🇹🇼</strong> 恭喜抽中隱藏版（Secret）：<strong>越南革命樂章</strong> —— 歷史的迴響。</p>
@@ -225,27 +565,35 @@
     </div>
 
     <!-- Trình phát cho nhạc YouTube (chỉ phát âm thanh) -->
-    <div id="yt-controls">
-      <button id="playBtn" class="btn-play" disabled>▶</button>
+    <div id="yt-controls" class="play-wrapper">
+      <button id="playBtn" class="btn-play" disabled aria-label="Phát hoặc tạm dừng nhạc">▶</button>
+      <div class="wave-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
     </div>
 
     <!-- Trình phát cho video TikTok -->
     <div id="tiktok-box">
       <iframe id="tiktok-frame" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-      <a id="tiktok-link" class="btn-tiktok" href="#" target="_blank" rel="noopener">▶ Xem video TikTok</a>
+      <a id="tiktok-link" class="btn-tiktok" href="#" target="_blank" rel="noopener">▶ Xem video ký ức TikTok</a>
     </div>
 
     <!-- Nút đổi bài -->
     <div id="reroll-area">
-      <button id="nextBtn" class="btn-next">↻ Đổi bài ngẫu nhiên khác</button>
+      <button id="nextBtn" class="btn-next">↻ Mở thêm một miền ký ức khác</button>
       <p id="rerollInfo" class="reroll-info"></p>
     </div>
 
     <!-- Thông báo hết lượt bằng 3 ngôn ngữ -->
     <div id="coffee-notice">
-      <p><strong>☕ 🇻🇳</strong> Bạn đã hết số lần trải nghiệm (tối đa 2 lượt phát). Hãy thưởng thức thêm một cốc cà phê nữa để có thêm nhiều trải nghiệm ký ức âm thanh nhé!</p>
-      <p><strong>☕ 🇬🇧</strong> You've reached the maximum of 2 experiences. Order another cup of coffee to unlock more audio memory experiences!</p>
-      <p><strong>☕ 🇹🇼</strong> 您的體驗次數已達上限（最多 2 次）。歡迎再點一杯咖啡，解鎖更多聲音記憶體驗！</p>
+      <p><strong>☕ 🇻🇳</strong> Bạn đã hết số lần trải nghiệm (tối đa 2 lượt phát). Hãy thưởng thức thêm một cốc cà phê <strong>Mùi Nhớ</strong> nữa để mở khóa thêm nhiều ký ức âm thanh nhé!</p>
+      <p><strong>☕ 🇬🇧</strong> You've reached the maximum of 2 experiences. Enjoy another cup of <strong>Scents of Nostalgia</strong> to unlock more audio memories!</p>
+      <p><strong>☕ 🇹🇼</strong> 您的體驗次數已達上限（最多 2 次）。歡迎再點一杯<strong>鄉愁氣味</strong>咖啡，解鎖更多聲音記憶體驗！</p>
+    </div>
+
+    <div class="slogan-footer">
+      “Một giọt phin, một miền ký ức”
+      <span>A drop of phin, a world of memories.</span>
     </div>
   </div>
 
@@ -292,7 +640,7 @@
       ytControls.style.display = "none";
       tiktokBox.style.display = "none";
       rerollArea.style.display = "none";
-      statusEl.textContent = "Bạn đã hết số lần trải nghiệm";
+      statusEl.textContent = "Bạn đã hoàn thành 2 lượt trải nghiệm ký ức";
       coffeeNotice.style.display = "block";
     } else {
       if (isVip) {
@@ -307,7 +655,7 @@
           coffeeNotice.style.display = "block";
         } else {
           const conLai = MAX_PLAYS - usedPlays;
-          rerollInfo.textContent = `Lượt ${usedPlays}/${MAX_PLAYS} • Còn ${conLai} lượt đổi bài`;
+          rerollInfo.textContent = `Lượt ${usedPlays}/${MAX_PLAYS} • Còn ${conLai} lượt đổi ký ức`;
           nextBtn.addEventListener("click", () => location.reload());
         }
       }
@@ -368,7 +716,7 @@
         { type: "tiktok",  url: "https://vt.tiktok.com/ZSsYHfP7H/", videoId: "7687293873881681172" }  // Sound 2
       ];
 
-      // Tỉ lệ 5% vào danh sách Secret (hoặc thêm ?secret=1 vào link để xem thử giao diện Secret)
+      // Tỉ lệ 5% vào danh sách Secret (thêm ?secret=1 vào link để xem thử giao diện Secret)
       const forceSecret = params.get("secret") === "1";
       const baiHat = (forceSecret || Math.random() < 0.05)
         ? danhSachSecret[Math.floor(Math.random() * danhSachSecret.length)]
@@ -392,10 +740,10 @@
           tiktokFrame.style.display = "block";
           tiktokFrame.src = `https://www.tiktok.com/embed/v2/${baiHat.videoId}`;
           tiktokLink.style.display = "none";
-          statusEl.textContent = "Bấm vào video bên dưới để phát";
+          statusEl.textContent = "Chạm vào khung bên dưới để lắng nghe ký ức";
         } else {
           tiktokLink.href = baiHat.url;
-          statusEl.textContent = "Bấm nút bên dưới để xem video TikTok";
+          statusEl.textContent = "Chạm nút bên dưới để xem video ký ức";
         }
       } else {
         const tag = document.createElement("script");
@@ -416,28 +764,31 @@
           events: {
             onReady: () => {
               playBtn.disabled = false;
-              statusEl.textContent = "Bấm nút bên dưới để nghe nhạc";
+              statusEl.textContent = "Chạm để đánh thức giai điệu Hà Nội";
             },
             onError: () => {
               if (!isVip) {
                 localStorage.setItem(STORAGE_KEY, String(Math.max(0, usedPlays - 1)));
               }
-              statusEl.textContent = "Bài này bị hạn chế, đang đổi bài khác...";
+              statusEl.textContent = "Giai điệu này đang bận, đang mở ký ức khác...";
               setTimeout(() => location.reload(), 800);
             },
             onStateChange: (event) => {
               if (event.data === YT.PlayerState.PLAYING) {
                 isPlaying = true;
                 playBtn.textContent = "⏸";
-                statusEl.textContent = "Đang phát nhạc...";
+                musicCard.classList.add("is-playing");
+                statusEl.textContent = "Đang phát giai điệu ký ức...";
               } else if (event.data === YT.PlayerState.PAUSED) {
                 isPlaying = false;
                 playBtn.textContent = "▶";
+                musicCard.classList.remove("is-playing");
                 statusEl.textContent = "Đã tạm dừng";
               } else if (event.data === YT.PlayerState.ENDED) {
                 isPlaying = false;
                 playBtn.textContent = "▶";
-                statusEl.textContent = "Đã phát xong";
+                musicCard.classList.remove("is-playing");
+                statusEl.textContent = "Giai điệu vừa khép lại";
               }
             }
           }
